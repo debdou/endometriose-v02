@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Take ownership of scroll restoration BEFORE any other script runs.
+       iOS Safari sometimes kills + reloads the foreground tab under memory
+       pressure; without this we'd land at top while waiting for main.js to
+       come back and restore the position. The same logic is also wired up
+       inside main.js (with a heartbeat that keeps the stored timestamp
+       fresh while reading) — this is the early-fire half. -->
+  <script>
+    (function(){
+      try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(_) {}
+      try {
+        var KEY = 'erm_scroll_v4';
+        var stored = null;
+        try { stored = sessionStorage.getItem(KEY); } catch(_) {}
+        if (!stored) { try { stored = localStorage.getItem(KEY); } catch(_) {} }
+        if (!stored) return;
+        var map = JSON.parse(stored);
+        if (!map || typeof map !== 'object') return;
+        var entry = map[location.pathname];
+        if (!entry || typeof entry.y !== 'number' || typeof entry.t !== 'number') return;
+        if (entry.y <= 0) return;
+        if (Date.now() - entry.t > 180000) return; // 3min recency window
+        if (location.hash) return; // anchor link wins
+        var restore = function(){ try { window.scrollTo(0, entry.y); } catch(_) {} };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', restore, { once: true });
+        } else {
+          restore();
+        }
+        // Also re-apply once layout is fully settled (fonts/images) — Safari
+        // can otherwise round the position to the new content layout.
+        window.addEventListener('load', restore, { once: true });
+      } catch(_) {}
+    })();
+  </script>
+
+  <!-- Google Analytics (gtag.js) with Consent Mode v2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try {
+        var raw = localStorage.getItem('erm_consent_v1');
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && p.ts && (Date.now() - p.ts) < 1000*60*60*24*180) stored = p.choice;
+        }
+      } catch(e) {}
+      var g = stored === 'granted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g,
+        functionality_storage: 'granted', security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-MD0L7ZNYD2');
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MD0L7ZNYD2"></script>
+  <script src="/js/consent.js?v=5" defer></script>
+  <title>O teu agendamento não foi concluído · Endometriosis Reset Method</title>
+  <meta name="description" content="O teu agendamento não foi concluído. O horário fica reservado por uns momentos · volta quando estiveres pronta." />
+  <meta name="theme-color" content="#F4ECDD" />
+  <meta name="robots" content="noindex" />
+
+  <link rel="alternate" hreflang="en" href="https://endometriosisresetmethod.com/booking-canceled" />
+  <link rel="alternate" hreflang="de" href="https://endometriosisresetmethod.com/de/booking-canceled" />
+  <link rel="alternate" hreflang="pt" href="https://endometriosisresetmethod.com/pt/booking-canceled" />
+  <link rel="alternate" hreflang="nl" href="https://endometriosisresetmethod.com/nl/booking-canceled" />
+  <link rel="alternate" hreflang="x-default" href="https://endometriosisresetmethod.com/booking-canceled" />
+
+  <link rel="canonical" href="https://endometriosisresetmethod.com/pt/booking-canceled" />
+
+  <link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/svg/favicon.svg" />
+  <link rel="mask-icon" href="/assets/svg/favicon.svg" color="#C18B72" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="dns-prefetch" href="https://app.cal.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://app.cal.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/styles.css?v=pkg19" />
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js" defer></script>
+  <script src="/js/main.js?v=mob5" defer></script>
+  <meta property="og:title" content="O teu agendamento não foi concluído · Endometriosis Reset Method" />
+  <meta property="og:description" content="O teu agendamento não foi concluído. O horário fica reservado por uns momentos · volta quando estiveres pronta." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://endometriosisresetmethod.com/pt/booking-canceled" />
+  <meta property="og:image" content="https://endometriosisresetmethod.com/assets/img/og-card.png" />
+  <meta property="og:image:alt" content="Endometriosis Reset Method · logótipo." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Endometriosis Reset Method" />
+  <meta property="og:locale" content="pt_PT" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="nl_NL" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="O teu agendamento não foi concluído · Endometriosis Reset Method" />
+  <meta name="twitter:description" content="O teu agendamento não foi concluído. O horário fica reservado por uns momentos · volta quando estiveres pronta." />
+  <meta name="twitter:image" content="https://endometriosisresetmethod.com/assets/img/og-card.png" />
+  <meta name="twitter:image:alt" content="Endometriosis Reset Method · logótipo." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://endometriosisresetmethod.com/#website",
+        "url": "https://endometriosisresetmethod.com/",
+        "name": "Endometriosis Reset Method",
+        "publisher": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "inLanguage": "pt"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://endometriosisresetmethod.com/#organization",
+        "name": "Endometriosis Reset Method",
+        "alternateName": "Reset Method",
+        "url": "https://endometriosisresetmethod.com/",
+        "logo": "https://endometriosisresetmethod.com/assets/svg/favicon.svg",
+        "image": "https://endometriosisresetmethod.com/assets/img/og-card.png",
+        "description": "Um método personalizado de recuperação de doze semanas para mulheres que vivem com endometriose, criado por Débora Dourado em Amesterdão, Países Baixos.",
+        "founder": {
+          "@id": "https://endometriosisresetmethod.com/#debora"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Amsterdam",
+          "addressRegion": "North Holland",
+          "addressCountry": "NL"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.3676,
+          "longitude": 4.9041
+        },
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "Germany"
+          },
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
+          },
+          {
+            "@type": "Country",
+            "name": "Spain"
+          },
+          {
+            "@type": "Country",
+            "name": "France"
+          },
+          {
+            "@type": "Country",
+            "name": "Belgium"
+          },
+          {
+            "@type": "Country",
+            "name": "Switzerland"
+          },
+          {
+            "@type": "Country",
+            "name": "Austria"
+          },
+          {
+            "@type": "Country",
+            "name": "Ireland"
+          }
+        ],
+        "knowsLanguage": [
+          "en",
+          "de",
+          "pt",
+          "nl"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "info@endometriosisresetmethod.com",
+          "telephone": "+31649305670",
+          "contactType": "customer service",
+          "availableLanguage": [
+            "English",
+            "German",
+            "Portuguese",
+            "Dutch"
+          ]
+        },
+        "knowsAbout": [
+          "Endometriosis",
+          "Endometriosis recovery",
+          "Anti-inflammatory nutrition",
+          "Nervous system regulation",
+          "Cycle-aware nutrition",
+          "Hormonal balance",
+          "Pelvic health",
+          "Chronic pain management",
+          "Women's health"
+        ],
+        "slogan": "A quiet reset for the body that has carried too much."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://endometriosisresetmethod.com/#debora",
+        "name": "Débora Dourado",
+        "givenName": "Débora",
+        "familyName": "Dourado",
+        "jobTitle": "Coach de Recuperação da Endometriose",
+        "description": "Fundadora da Endometriosis Reset Method. Viveu endometriose em estádio IV e reconstruiu o seu corpo. Sediada em Amesterdão, Países Baixos.",
+        "image": "https://endometriosisresetmethod.com/assets/img/og-card.png",
+        "url": "https://endometriosisresetmethod.com/",
+        "worksFor": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "founder": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Amsterdam",
+          "addressCountry": "NL"
+        },
+        "knowsLanguage": [
+          "en",
+          "de",
+          "pt",
+          "nl"
+        ],
+        "knowsAbout": [
+          "Endometriosis recovery",
+          "Anti-inflammatory nutrition",
+          "Nervous system regulation",
+          "Cycle-aware nutrition",
+          "Hormonal balance"
+        ],
+        "hasOccupation": {
+          "@type": "Occupation",
+          "name": "Coach de Recuperação da Endometriose",
+          "occupationLocation": {
+            "@type": "City",
+            "name": "Amsterdam"
+          }
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://endometriosisresetmethod.com/pt/booking-canceled#webpage",
+        "url": "https://endometriosisresetmethod.com/pt/booking-canceled",
+        "name": "O teu agendamento não foi concluído · Endometriosis Reset Method",
+        "description": "O teu agendamento não foi concluído. O horário fica reservado por uns momentos · volta quando estiveres pronta.",
+        "inLanguage": "pt",
+        "isPartOf": {
+          "@id": "https://endometriosisresetmethod.com/#website"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://endometriosisresetmethod.com/assets/img/og-card.png"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Início",
+            "item": "https://endometriosisresetmethod.com/pt/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Marcar conversa",
+            "item": "https://endometriosisresetmethod.com/pt/booking"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Marcação não concluída",
+            "item": "https://endometriosisresetmethod.com/pt/booking-canceled"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Saltar para o conteúdo</a>
+<!-- NAV -->
+<header class="nav">
+  <a href="/pt/" class="nav-brand" aria-label="Endometriosis Reset Method, início">
+    <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+      <path d="M32 12 C 18 22, 18 42, 32 52" />
+      <path d="M32 12 C 46 22, 46 42, 32 52" />
+      <circle cx="32" cy="32" r="1.8" fill="currentColor" stroke="none" />
+    </svg>
+    <span class="nav-brand-text">
+      Endometriosis Reset
+    </span>
+  </a>
+  <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-drawer">
+    <span class="nav-toggle__line"></span>
+    <span class="nav-toggle__line"></span>
+    <span class="nav-toggle__line"></span>
+  </button>
+  <nav id="nav-drawer">
+    <ul class="nav-links">
+      <li><a href="/pt/#story" class="link-underline">História</a></li>
+      <li><a href="/pt/#method" class="link-underline">Método</a></li>
+      <li><a href="/pt/terms" class="link-underline">Termos</a></li>
+      <li class="nav-cta"><a href="/pt/booking#book-form" data-cta="book" class="btn btn--primary" data-magnetic="0.18">Tentar novamente <span class="btn-arrow">→</span></a></li>
+    </ul>
+  </nav>
+</header>
+<div class="nav-backdrop" aria-hidden="true"></div>
+
+<section id="main" class="outcome-hero">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>O agendamento não foi concluído</span>
+    <h1 data-split data-reveal="fade">Sem stress. <em>Sem pressa.</em></h1>
+    <p data-reveal style="--reveal-delay: 0.2s;">
+      Não foi cobrado nada. O teu horário fica reservado por uns momentos caso queiras voltar, depois volta a ficar disponível para outra pessoa.
+    </p>
+
+    <div class="actions" data-reveal style="--reveal-delay: 0.4s;">
+      <a href="/pt/booking#book-form" data-cta="book" class="btn btn--primary" data-magnetic="0.22">Escolher outro horário <span class="btn-arrow">→</span></a>
+      <a href="/pt/" class="link-underline" style="font-size: var(--step--1); letter-spacing: 0.16em; text-transform: uppercase;">Voltar ao início</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-bottom" style="flex-direction: column; gap: 0.8rem; align-items: center; text-align: center;">
+      <span>
+        Precisas de ajuda?
+        <a href="mailto:info@endometriosisresetmethod.com" class="link-underline" style="margin-left: 0.5rem;">info@endometriosisresetmethod.com</a>
+        <span style="color: var(--taupe); margin: 0 0.4rem;">·</span>
+        <a href="https://wa.me/31649305670" class="link-underline" target="_blank" rel="noopener">WhatsApp · +31 6 49 30 56 70</a>
+      </span>
+      <span>© <span data-year>2026</span> Endometriosis Reset Method · Débora Dourado · Amesterdão · Países Baixos</span>
+      <span>Este site é informativo e não constitui aconselhamento médico.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

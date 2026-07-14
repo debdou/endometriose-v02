@@ -1,0 +1,21 @@
+{
+  "name": "endometriosis-reset-method",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Endometriosis Reset Method · marketing site for Débora Dourado's wellness practice. Booking + payment handled by an embedded Cal.com flow.",
+  "scripts": {
+    "dev": "npx -y serve -l 3000 .",
+    "build": "tsc --noEmit",
+    "deploy": "vercel deploy --prod",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vercel/node": "^5.0.0",
+    "typescript": "^5.7.0",
+    "vercel": "^39.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

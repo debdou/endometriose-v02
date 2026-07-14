@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Take ownership of scroll restoration BEFORE any other script runs.
+       iOS Safari sometimes kills + reloads the foreground tab under memory
+       pressure; without this we'd land at top while waiting for main.js to
+       come back and restore the position. The same logic is also wired up
+       inside main.js (with a heartbeat that keeps the stored timestamp
+       fresh while reading) — this is the early-fire half. -->
+  <script>
+    (function(){
+      try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(_) {}
+      try {
+        var KEY = 'erm_scroll_v4';
+        var stored = null;
+        try { stored = sessionStorage.getItem(KEY); } catch(_) {}
+        if (!stored) { try { stored = localStorage.getItem(KEY); } catch(_) {} }
+        if (!stored) return;
+        var map = JSON.parse(stored);
+        if (!map || typeof map !== 'object') return;
+        var entry = map[location.pathname];
+        if (!entry || typeof entry.y !== 'number' || typeof entry.t !== 'number') return;
+        if (entry.y <= 0) return;
+        if (Date.now() - entry.t > 180000) return; // 3min recency window
+        if (location.hash) return; // anchor link wins
+        var restore = function(){ try { window.scrollTo(0, entry.y); } catch(_) {} };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', restore, { once: true });
+        } else {
+          restore();
+        }
+        // Also re-apply once layout is fully settled (fonts/images) — Safari
+        // can otherwise round the position to the new content layout.
+        window.addEventListener('load', restore, { once: true });
+      } catch(_) {}
+    })();
+  </script>
+
+  <!-- Google Analytics (gtag.js) with Consent Mode v2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try {
+        var raw = localStorage.getItem('erm_consent_v1');
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && p.ts && (Date.now() - p.ts) < 1000*60*60*24*180) stored = p.choice;
+        }
+      } catch(e) {}
+      var g = stored === 'granted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g,
+        functionality_storage: 'granted', security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-MD0L7ZNYD2');
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MD0L7ZNYD2"></script>
+  <script src="/js/consent.js?v=5" defer></script>
+  <title>Erstgespräch buchen · Endometriosis Reset Method</title>
+  <meta name="description" content="Ein fünfzehnminütiges, sanftes Gespräch mit Débora über deinen Körper, deine Geschichte und ob die Reset Method für dich passt." />
+  <meta name="theme-color" content="#F4ECDD" />
+
+  <link rel="alternate" hreflang="en" href="https://endometriosisresetmethod.com/booking" />
+  <link rel="alternate" hreflang="de" href="https://endometriosisresetmethod.com/de/booking" />
+  <link rel="alternate" hreflang="pt" href="https://endometriosisresetmethod.com/pt/booking" />
+  <link rel="alternate" hreflang="nl" href="https://endometriosisresetmethod.com/nl/booking" />
+  <link rel="alternate" hreflang="x-default" href="https://endometriosisresetmethod.com/booking" />
+
+  <link rel="canonical" href="https://endometriosisresetmethod.com/de/booking" />
+
+  <link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/svg/favicon.svg" />
+  <link rel="mask-icon" href="/assets/svg/favicon.svg" color="#C18B72" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="dns-prefetch" href="https://app.cal.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://app.cal.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/styles.css?v=pkg19" />
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js" defer></script>
+  <script src="/js/main.js?v=mob5" defer></script>
+  <script src="/js/booking.js?v=pkg9" defer></script>
+  <meta property="og:title" content="Erstgespräch buchen · Endometriosis Reset Method" />
+  <meta property="og:description" content="Ein fünfzehnminütiges, sanftes Gespräch mit Débora über deinen Körper, deine Geschichte und ob die Reset Method für dich passt." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://endometriosisresetmethod.com/de/booking" />
+  <meta property="og:image" content="https://endometriosisresetmethod.com/assets/img/og-card.png" />
+  <meta property="og:image:alt" content="Endometriosis Reset Method · Logo." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Endometriosis Reset Method" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_PT" />
+  <meta property="og:locale:alternate" content="nl_NL" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Erstgespräch buchen · Endometriosis Reset Method" />
+  <meta name="twitter:description" content="Ein fünfzehnminütiges, sanftes Gespräch mit Débora über deinen Körper, deine Geschichte und ob die Reset Method für dich passt." />
+  <meta name="twitter:image" content="https://endometriosisresetmethod.com/assets/img/og-card.png" />
+  <meta name="twitter:image:alt" content="Endometriosis Reset Method · Logo." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://endometriosisresetmethod.com/#website",
+        "url": "https://endometriosisresetmethod.com/",
+        "name": "Endometriosis Reset Method",
+        "publisher": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "inLanguage": "de"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://endometriosisresetmethod.com/#organization",
+        "name": "Endometriosis Reset Method",
+        "alternateName": "Reset Method",
+        "url": "https://endometriosisresetmethod.com/",
+        "logo": "https://endometriosisresetmethod.com/assets/svg/favicon.svg",
+        "image": "https://endometriosisresetmethod.com/assets/img/og-card.png",
+        "description": "Eine zwölfwöchige, persönliche Recovery-Methode für Frauen, die mit Endometriose leben, entwickelt von Débora Dourado in Amsterdam, Niederlande.",
+        "founder": {
+          "@id": "https://endometriosisresetmethod.com/#debora"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Amsterdam",
+          "addressRegion": "North Holland",
+          "addressCountry": "NL"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.3676,
+          "longitude": 4.9041
+        },
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "Germany"
+          },
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
+          },
+          {
+            "@type": "Country",
+            "name": "Spain"
+          },
+          {
+            "@type": "Country",
+            "name": "France"
+          },
+          {
+            "@type": "Country",
+            "name": "Belgium"
+          },
+          {
+            "@type": "Country",
+            "name": "Switzerland"
+          },
+          {
+            "@type": "Country",
+            "name": "Austria"
+          },
+          {
+            "@type": "Country",
+            "name": "Ireland"
+          }
+        ],
+        "knowsLanguage": [
+          "en",
+          "de",
+          "pt",
+          "nl"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "info@endometriosisresetmethod.com",
+          "telephone": "+31649305670",
+          "contactType": "customer service",
+          "availableLanguage": [
+            "English",
+            "German",
+            "Portuguese",
+            "Dutch"
+          ]
+        },
+        "knowsAbout": [
+          "Endometriosis",
+          "Endometriosis recovery",
+          "Anti-inflammatory nutrition",
+          "Nervous system regulation",
+          "Cycle-aware nutrition",
+          "Hormonal balance",
+          "Pelvic health",
+          "Chronic pain management",
+          "Women's health"
+        ],
+        "slogan": "A quiet reset for the body that has carried too much."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://endometriosisresetmethod.com/#debora",
+        "name": "Débora Dourado",
+        "givenName": "Débora",
+        "familyName": "Dourado",
+        "jobTitle": "Endometriose-Recovery-Coachin",
+        "description": "Gründerin der Endometriosis Reset Method. Hat Endometriose im Stadium IV gelebt und ihren Körper wieder aufgebaut. Sitz in Amsterdam, Niederlande.",
+        "image": "https://endometriosisresetmethod.com/assets/img/og-card.png",
+        "url": "https://endometriosisresetmethod.com/",
+        "worksFor": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "founder": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Amsterdam",
+          "addressCountry": "NL"
+        },
+        "knowsLanguage": [
+          "en",
+          "de",
+          "pt",
+          "nl"
+        ],
+        "knowsAbout": [
+          "Endometriosis recovery",
+          "Anti-inflammatory nutrition",
+          "Nervous system regulation",
+          "Cycle-aware nutrition",
+          "Hormonal balance"
+        ],
+        "hasOccupation": {
+          "@type": "Occupation",
+          "name": "Endometriose-Recovery-Coachin",
+          "occupationLocation": {
+            "@type": "City",
+            "name": "Amsterdam"
+          }
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://endometriosisresetmethod.com/de/booking#webpage",
+        "url": "https://endometriosisresetmethod.com/de/booking",
+        "name": "Erstgespräch buchen · Endometriosis Reset Method",
+        "description": "Ein fünfzehnminütiges, sanftes Gespräch mit Débora über deinen Körper, deine Geschichte und ob die Reset Method für dich passt.",
+        "inLanguage": "de",
+        "isPartOf": {
+          "@id": "https://endometriosisresetmethod.com/#website"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://endometriosisresetmethod.com/assets/img/og-card.png"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://endometriosisresetmethod.com/#reset-method",
+        "name": "12-Wochen-Endometriose-Reset-Programm",
+        "description": "Ein persönliches zwölfwöchiges Recovery-Programm für Frauen, die mit Endometriose leben. Aufgebaut um drei Säulen: Nähren, Regulieren, Zurückkehren.",
+        "provider": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "serviceType": "Health and wellness coaching",
+        "category": "Endometriosis recovery coaching",
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Worldwide"
+          }
+        ],
+        "audience": {
+          "@type": "PeopleAudience",
+          "audienceType": "Women living with endometriosis",
+          "suggestedGender": "female"
+        },
+        "offers": {
+          "@type": "Offer",
+          "name": "Kostenloses Erstgespräch",
+          "description": "Fünfzehnminütiges kostenloses Video-Erstgespräch mit Débora.",
+          "price": "0.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://endometriosisresetmethod.com/de/booking"
+        },
+        "url": "https://endometriosisresetmethod.com/de/",
+        "inLanguage": "de"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Ist das Erstgespräch wirklich kostenlos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Fünfzehn ruhige Minuten per Video, kostenlos. Débora nimmt nur sehr wenige Klientinnen gleichzeitig an, also komm bitte bereit, ehrlich zu sprechen — aber das erste Gespräch sollte nie die Hürde sein. Wenn du im Gespräch entscheidest, dass die Reset Method nicht das Richtige für dich ist, gibt es keine weitere Verpflichtung."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bist du Ärztin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nein. Débora diagnostiziert nicht, verschreibt nicht und ersetzt keine medizinische Versorgung. Sie ist eine Recovery-Coachin, die diese Krankheit im letzten Stadium gelebt und ihre Gesundheit daraus wieder aufgebaut hat."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Was kostet das vollständige 12-Wochen-Programm?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Die Programmpreise hängen davon ab, was dein individueller Weg braucht, und werden im Gespräch erklärt. Wenn der Preis ein echtes Hindernis ist, sag es Débora."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie unterscheidet sich das von gewöhnlichem Wellness-Coaching?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gewöhnliche Wellness-Coaches haben normalerweise nicht selbst mit Endometriose im Stadium IV am Boden gelegen. Die Reset Method ist speziell auf die entzündlichen, hormonellen und vegetativen Muster dieser Krankheit ausgerichtet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Arbeitest du alleine oder gibt es ein Team?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Débora ist die Hauptperson, mit der du arbeiten wirst. Aber sie pflegt einen stillen Kreis vertrauter Spezialistinnen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kann ich das aus der Ferne machen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Die Arbeit findet über Videoanrufe und asynchrone Check-ins statt. Die meisten Klientinnen sind nicht in Amsterdam."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Was, wenn ich absagen oder verschieben muss?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Schreib an info@endometriosisresetmethod.com mindestens 12 Stunden vor dem Gespräch und Débora verschiebt den Termin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Was, wenn ich nicht sicher bin, ob ich bereit bin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dann buche das Gespräch. Wir finden es gemeinsam heraus."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Startseite",
+            "item": "https://endometriosisresetmethod.com/de/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Gespräch buchen",
+            "item": "https://endometriosisresetmethod.com/de/booking"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<!-- NAV -->
+<header class="nav">
+  <a href="/de/" class="nav-brand" aria-label="Endometriosis Reset Method, Startseite">
+    <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+      <path d="M32 12 C 18 22, 18 42, 32 52" />
+      <path d="M32 12 C 46 22, 46 42, 32 52" />
+      <circle cx="32" cy="32" r="1.8" fill="currentColor" stroke="none" />
+    </svg>
+    <span class="nav-brand-text">
+      Endometriosis Reset
+    </span>
+  </a>
+  <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-drawer">
+    <span class="nav-toggle__line"></span>
+    <span class="nav-toggle__line"></span>
+    <span class="nav-toggle__line"></span>
+  </button>
+  <nav id="nav-drawer">
+    <ul class="nav-links">
+      <li><a href="/de/#story" class="link-underline">Geschichte</a></li>
+      <li><a href="/de/#method" class="link-underline">Methode</a></li>
+      <li><a href="/de/#about" class="link-underline">Über Débora</a></li>
+      <li><a href="/de/terms" class="link-underline">AGB</a></li>
+      <li class="nav-cta"><a href="#book-form" class="btn btn--primary" data-magnetic="0.18">Jetzt buchen <span class="btn-arrow">→</span></a></li>
+    </ul>
+  </nav>
+</header>
+<div class="nav-backdrop" aria-hidden="true"></div>
+
+<!-- HERO -->
+<section id="main" class="book-hero" style="position: relative; overflow: hidden;">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Der erste Schritt · sanft</span>
+    <h1 data-split data-reveal="fade">Beginnen wir mit einem <em>Gespräch</em>.</h1>
+    <p class="lede" data-reveal style="--reveal-delay: 0.3s;">
+      Fünfzehn stille Minuten mit Débora. Kein Druck, kein Skript. Nur Raum, um darüber zu sprechen, wo dein Körper steht und ob die Reset Method die richtige Form für das ist, was du brauchst.
+    </p>
+    <div class="hero-actions" data-reveal style="--reveal-delay: 0.5s;">
+      <a href="#book-form" class="btn btn--primary" data-magnetic="0.22">Zeit wählen <span class="btn-arrow">→</span></a>
+      <a href="#flow" class="link-underline" style="font-size: var(--step--1); letter-spacing: 0.16em; text-transform: uppercase;">Was dich erwartet</a>
+    </div>
+  </div>
+
+  <svg class="hero-bloom" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" aria-hidden="true">
+    <ellipse cx="100" cy="100" rx="18" ry="78"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(45 100 100)"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(90 100 100)"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(135 100 100)"/>
+    <circle cx="100" cy="100" r="92"/>
+    <circle cx="100" cy="100" r="3" fill="currentColor" stroke="none"/>
+  </svg>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">zuhören <span class="marquee-dot"></span> fragen <span class="marquee-dot"></span> überlegen <span class="marquee-dot"></span> beginnen <span class="marquee-dot"></span></span>
+    <span class="marquee-item">zuhören <span class="marquee-dot"></span> fragen <span class="marquee-dot"></span> überlegen <span class="marquee-dot"></span> beginnen <span class="marquee-dot"></span></span>
+    <span class="marquee-item">zuhören <span class="marquee-dot"></span> fragen <span class="marquee-dot"></span> überlegen <span class="marquee-dot"></span> beginnen <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- WHAT TO EXPECT -->
+<section id="flow" class="book-flow section-pad">
+  <div class="wrap">
+    <div class="book-flow-grid">
+      <div>
+        <span class="eyebrow" data-reveal>Die Form des Gesprächs</span>
+        <h2 class="mt-s" data-split data-reveal="fade">Was dich erwartet.</h2>
+        <p class="mt-m" data-reveal style="--reveal-delay: 0.2s; color: var(--taupe);">
+          Das Erstgespräch ist für dich. Du wirst nicht beurteilt. Dir wird zugehört.
+        </p>
+      </div>
+
+      <ol class="flow-list">
+        <li class="flow-step" data-reveal>
+          <span class="flow-num">i.</span>
+          <div class="flow-content">
+            <h4>Wähle eine Zeit, die in deine Woche passt</h4>
+            <p>Wähle einen Termin aus Déboras Verfügbarkeit unten, in deiner lokalen Zeitzone. Die meisten Klientinnen wählen einen Nachmittag in Amsterdam.</p>
+          </div>
+        </li>
+        <li class="flow-step" data-reveal>
+          <span class="flow-num">ii.</span>
+          <div class="flow-content">
+            <h4>Schick ein paar ehrliche Zeilen</h4>
+            <p>Erzähl Débora, was gerade los ist, in deinen eigenen Worten. Je ehrlicher, desto nützlicher das Gespräch.</p>
+          </div>
+        </li>
+        <li class="flow-step" data-reveal>
+          <span class="flow-num">iii.</span>
+          <div class="flow-content">
+            <h4>Bestätige deinen Termin</h4>
+            <p>Sichere dir den Termin in einem Klick. Das Gespräch ist kostenlos. Débora hält ihren Kalender bewusst klein — bitte buche nur, wenn du wirklich erscheinen wirst.</p>
+          </div>
+        </li>
+        <li class="flow-step" data-reveal>
+          <span class="flow-num">iv.</span>
+          <div class="flow-content">
+            <h4>Wir treffen uns per Video</h4>
+            <p><span data-call-length>15 Minuten</span>. Du sprichst. Débora hört zu. Gegen Ende beschreibt sie, ob und wie die Reset Method zu deinem Körper passen könnte.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING · Cal.com inline embed -->
+<section id="book-form" class="book-form-section section-pad">
+  <div class="wrap">
+    <div class="book-form-grid">
+
+      <!-- Sidebar -->
+      <aside class="book-form-side">
+        <span class="eyebrow" data-reveal>Deine Buchung</span>
+        <h3 class="mt-s" data-split data-reveal="fade">Das Erstgespräch.</h3>
+        <p class="lede" data-reveal style="--reveal-delay: 0.2s;">
+          Wähle eine Zeit, die in deine Woche passt, und schreibe ein paar ehrliche Zeilen. Das erste Gespräch sollte nie die Hürde sein, deshalb ist es kostenlos.
+        </p>
+
+        <div class="small-meta" data-reveal style="--reveal-delay: 0.3s;">
+          <div>
+            <strong>Dauer</strong>
+            <span><span data-call-length>15 Minuten</span> · Videoanruf</span>
+          </div>
+          <div>
+            <strong>Kosten</strong>
+            <span>Kostenlos</span>
+          </div>
+          <div>
+            <strong>Sprachen</strong>
+            <span>Englisch · Portugiesisch</span>
+          </div>
+          <div>
+            <strong>Zeitzone</strong>
+            <span>Amsterdam (CET / CEST) · der Kalender passt sich deiner an</span>
+          </div>
+          <div>
+            <strong>Videolink</strong>
+            <span>Google Meet · automatisch verschickt</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Cal.com embed -->
+      <div class="book-form-step-flow">
+        <p class="lede" style="margin-bottom: 1.6rem;">
+          Wähle unten eine Zeit. Schreibe ein paar ehrliche Zeilen, und du bist fertig. Das Gespräch ist kostenlos; eine Kalendereinladung mit dem Videolink kommt sofort.
+        </p>
+
+        <div id="cal-embed-container" class="cal-embed-container" data-cal-link="">
+          <div class="cal-embed-loading">
+            <p>Kalender wird geladen…</p>
+          </div>
+        </div>
+
+        <div id="cal-embed-fallback" class="cal-embed-fallback" hidden>
+          <div class="cal-embed-fallback__inner">
+            <span class="eyebrow">Kalendereinrichtung läuft</span>
+            <h3>Der Buchungskalender wird gerade verbunden.</h3>
+            <p>Während Débora die Einrichtung des Kalenders abschließt, kannst du sie direkt erreichen. Sie antwortet an einem Nachmittag in Amsterdam, innerhalb von 24 Stunden.</p>
+            <ul class="cal-embed-fallback__contacts">
+              <li><a href="mailto:info@endometriosisresetmethod.com">info@endometriosisresetmethod.com</a></li>
+              <li><a href="https://wa.me/31649305670" target="_blank" rel="noopener">WhatsApp · +31 6 49 30 56 70</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="cal-embed-hint" id="cal-embed-hint">
+          Probleme mit dem Kalender? <a href="#" id="cal-direct-link" target="_blank" rel="noopener" class="link-underline">Öffne die Buchungsseite direkt</a>.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="book-faq section-pad">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div>
+        <span class="eyebrow" data-reveal>Ehrliche Antworten</span>
+        <h2 class="mt-s" data-split data-reveal="fade">Ein paar Dinge, über die du vielleicht nachdenkst.</h2>
+      </div>
+
+      <ul class="faq-list">
+        <li class="faq-item" data-reveal>
+          <button class="faq-q" type="button">Ist das Erstgespräch wirklich kostenlos?<span class="chev"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Ja. Fünfzehn ruhige Minuten per Video, kostenlos. Débora nimmt nur sehr wenige Klientinnen gleichzeitig an, also komm bitte bereit, ehrlich zu sprechen — aber das erste Gespräch sollte nie die Hürde sein. Wenn du im Gespräch entscheidest, dass die Reset Method nicht das Richtige für dich ist, gibt es keine weitere Verpflichtung.</div></div>
+        </li>
+        <li class="faq-item" data-reveal>
+          <button class="faq-q" type="button">Bist du Ärztin?<span class="chev"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Nein. Débora diagnostiziert nicht, verschreibt nicht und ersetzt keine medizinische Versorgung. Sie ist eine Recovery-Coachin, die diese Krankheit im letzten Stadium gelebt und ihre Gesundheit daraus wieder aufgebaut hat. Die Reset Method ist strukturelle Lebensstil- und Ernährungsarbeit. Dein medizinisches Team bleibt dein medizinisches Team.</div></div>
+        </li>
+        <li class="faq-item" data-reveal>
+          <button class="faq-q" type="button">Was kostet das vollständige 12-Wochen-Programm?<span class="chev"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Die Programmpreise hängen davon ab, was dein individueller Weg braucht, und werden im Gespräch erklärt. Wenn der Preis ein echtes Hindernis ist, sag es Débora. Sie hält eine kleine Anzahl reduzierter Plätze für Frauen frei, die sonst nicht beginnen könnten.</div></div>
+        </li>
+        <li class="faq-item" data-reveal>
+          <button class="faq-q" type="button">Wie unterscheidet sich das von gewöhnlichem Wellness-Coaching?<span class="chev"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Gewöhnliche Wellness-Coaches haben normalerweise nicht selbst mit Endometriose im Stadium IV am Boden gelegen. Die Reset Method ist speziell auf die entzündlichen, hormonellen und vegetativen Muster dieser Krankheit ausgerichtet und auf die Frau, die vor Débora sitzt, persönlich zugeschnitten, nicht als Kurs geliefert.</div></div>
+        </li>
+        <li class="faq-item" data-reveal>
+          <button class="faq-q" type="button">Arbeitest du alleine oder gibt es ein Team?<span class="chev"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Débora ist die Hauptperson, mit der du arbeiten wirst. Aber sie pflegt einen stillen Kreis vertrauter Fachleute, die sie persönlich kennt und mit denen sie gearbeitet hat: eine Ernährungsberaterin, die die Ernährung vor, während und nach einer Operation begleitet, ein Psychotherapeut für Fälle von PTBS und eine Beckenboden-Physiotherapeutin für die tiefen muskulären und faszialen Spannungen, die Endometriose im Körper festhalten kann. Sie kommen nur dazu, wenn die Arbeit es ruft, und immer mit deinem Einverständnis.</div></div>
+        </li>
+        <li class="faq-item" data-reveal>
+          <button class="faq-q" type="button">Kann ich das aus der Ferne machen?<span class="chev"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Ja. Die Arbeit findet über Videoanrufe und asynchrone Check-ins statt. Die meisten Klientinnen sind nicht in Amsterdam.</div></div>
+        </li>
+        <li class="faq-item" data-reveal>
+          <button class="faq-q" type="button">Was, wenn ich absagen oder verschieben muss?<span class="chev"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Schreib an <a href="mailto:info@endometriosisresetmethod.com" class="link-underline">info@endometriosisresetmethod.com</a> mindestens 12 Stunden vor dem Gespräch und Débora verschiebt den Termin. Wenn du das Gespräch versäumst und nicht verschiebst, deckt die Gebühr Déboras reservierte Zeit.</div></div>
+        </li>
+        <li class="faq-item" data-reveal>
+          <button class="faq-q" type="button">Was, wenn ich nicht sicher bin, ob ich "bereit" bin?<span class="chev"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Dann buche das Gespräch. Wir finden es gemeinsam heraus. "Bereit" ist selten ein Moment, in dem du aufwachst. Meistens ist es ein Gespräch, das dir hilft, die Form dessen zu sehen, wo du bereits bist.</div></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-wordmark" data-reveal="fade">
+      Endometriosis <span class="serif-italic-clay">Reset</span> Method.
+    </div>
+
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/de/" class="nav-brand" aria-label="Startseite">
+          <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M32 12 C 18 22, 18 42, 32 52" />
+            <path d="M32 12 C 46 22, 46 42, 32 52" />
+            <circle cx="32" cy="32" r="1.8" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="nav-brand-text">
+            Endometriosis Reset
+            <small>Method</small>
+          </span>
+        </a>
+        <p>Eine zwölfwöchige Recovery-Methode für Frauen, die mit Endometriose leben. In Amsterdam entwickelt, eine Frau nach der anderen begleitet.</p>
+      </div>
+
+      <div class="foot-col">
+        <h5>Seite</h5>
+        <ul>
+          <li><a href="/de/" class="link-underline">Startseite</a></li>
+          <li><a href="/de/#story" class="link-underline">Geschichte</a></li>
+          <li><a href="/de/#method" class="link-underline">Methode</a></li>
+          <li><a href="/de/#about" class="link-underline">Über</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h5>Beginnen</h5>
+        <ul>
+          <li><a href="/de/booking#book-form" data-cta="book" class="link-underline">Gespräch buchen</a></li>
+          <li><a href="/de/terms" class="link-underline">AGB</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h5>Erreiche mich</h5>
+        <ul>
+          <li><a href="mailto:info@endometriosisresetmethod.com" class="link-underline">info@endometriosisresetmethod.com</a></li>
+          <li><a href="https://wa.me/31649305670" class="link-underline" target="_blank" rel="noopener">WhatsApp · +31 6 49 30 56 70</a></li>
+          <li><a href="https://endometriosisresetmethod.com" class="link-underline">endometriosisresetmethod.com</a></li>
+          <li><span style="color: var(--taupe);">Amsterdam · Niederlande</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Endometriosis Reset Method · Débora Dourado</span>
+      <span>Diese Website dient nur zur Information und ersetzt keine medizinische Beratung.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

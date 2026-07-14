@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Take ownership of scroll restoration BEFORE any other script runs.
+       iOS Safari sometimes kills + reloads the foreground tab under memory
+       pressure; without this we'd land at top while waiting for main.js to
+       come back and restore the position. The same logic is also wired up
+       inside main.js (with a heartbeat that keeps the stored timestamp
+       fresh while reading) — this is the early-fire half. -->
+  <script>
+    (function(){
+      try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(_) {}
+      try {
+        var KEY = 'erm_scroll_v4';
+        var stored = null;
+        try { stored = sessionStorage.getItem(KEY); } catch(_) {}
+        if (!stored) { try { stored = localStorage.getItem(KEY); } catch(_) {} }
+        if (!stored) return;
+        var map = JSON.parse(stored);
+        if (!map || typeof map !== 'object') return;
+        var entry = map[location.pathname];
+        if (!entry || typeof entry.y !== 'number' || typeof entry.t !== 'number') return;
+        if (entry.y <= 0) return;
+        if (Date.now() - entry.t > 180000) return; // 3min recency window
+        if (location.hash) return; // anchor link wins
+        var restore = function(){ try { window.scrollTo(0, entry.y); } catch(_) {} };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', restore, { once: true });
+        } else {
+          restore();
+        }
+        // Also re-apply once layout is fully settled (fonts/images) — Safari
+        // can otherwise round the position to the new content layout.
+        window.addEventListener('load', restore, { once: true });
+      } catch(_) {}
+    })();
+  </script>
+
+  <!-- Google Analytics (gtag.js) with Consent Mode v2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try {
+        var raw = localStorage.getItem('erm_consent_v1');
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && p.ts && (Date.now() - p.ts) < 1000*60*60*24*180) stored = p.choice;
+        }
+      } catch(e) {}
+      var g = stored === 'granted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g,
+        functionality_storage: 'granted', security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-MD0L7ZNYD2');
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MD0L7ZNYD2"></script>
+  <script src="/js/consent.js?v=5" defer></script>
+  <title>Endometriosis Reset Method · Um regresso silencioso ao teu corpo</title>
+  <meta name="description" content="Um método personalizado de recuperação, de doze semanas, para mulheres que vivem com endometriose. Criado por alguém que o viveu na pele. Começa com uma primeira conversa." />
+  <meta name="theme-color" content="#F4ECDD" />
+  <meta name="geo.region" content="NL-NH" />
+  <meta name="geo.placename" content="Amesterdão, Países Baixos" />
+  <meta name="geo.position" content="52.3676;4.9041" />
+  <meta name="ICBM" content="52.3676, 4.9041" />
+
+  <link rel="alternate" hreflang="en" href="https://endometriosisresetmethod.com/" />
+  <link rel="alternate" hreflang="de" href="https://endometriosisresetmethod.com/de/" />
+  <link rel="alternate" hreflang="pt" href="https://endometriosisresetmethod.com/pt/" />
+  <link rel="alternate" hreflang="nl" href="https://endometriosisresetmethod.com/nl/" />
+  <link rel="alternate" hreflang="x-default" href="https://endometriosisresetmethod.com/" />
+
+  <link rel="canonical" href="https://endometriosisresetmethod.com/pt/" />
+
+  <link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/svg/favicon.svg" />
+  <link rel="mask-icon" href="/assets/svg/favicon.svg" color="#C18B72" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="dns-prefetch" href="https://app.cal.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://app.cal.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/styles.css?v=pkg19" />
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js" defer></script>
+  <script src="/js/main.js?v=mob5" defer></script>
+  <script src="/js/sessions-embed.js?v=pkg11" defer></script>
+
+  <meta property="og:title" content="Endometriosis Reset Method" />
+  <meta property="og:description" content="Um método personalizado de recuperação, de doze semanas, para mulheres que vivem com endometriose." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://endometriosisresetmethod.com/pt/" />
+  <meta property="og:image" content="https://endometriosisresetmethod.com/assets/img/og-card.png" />
+  <meta property="og:image:alt" content="Endometriosis Reset Method · logótipo." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Endometriosis Reset Method" />
+  <meta property="og:locale" content="pt_PT" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="nl_NL" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Endometriosis Reset Method · Um regresso silencioso ao teu corpo" />
+  <meta name="twitter:description" content="Um método personalizado de recuperação, de doze semanas, para mulheres que vivem com endometriose. Criado por alguém que o viveu na pele. Começa com uma primeira conversa." />
+  <meta name="twitter:image" content="https://endometriosisresetmethod.com/assets/img/og-card.png" />
+  <meta name="twitter:image:alt" content="Endometriosis Reset Method · logótipo." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://endometriosisresetmethod.com/#website",
+        "url": "https://endometriosisresetmethod.com/",
+        "name": "Endometriosis Reset Method",
+        "publisher": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "inLanguage": "pt"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://endometriosisresetmethod.com/#organization",
+        "name": "Endometriosis Reset Method",
+        "alternateName": "Reset Method",
+        "url": "https://endometriosisresetmethod.com/",
+        "logo": "https://endometriosisresetmethod.com/assets/svg/favicon.svg",
+        "image": "https://endometriosisresetmethod.com/assets/img/og-card.png",
+        "description": "Um método personalizado de recuperação de doze semanas para mulheres que vivem com endometriose, criado por Débora Dourado em Amesterdão, Países Baixos.",
+        "founder": {
+          "@id": "https://endometriosisresetmethod.com/#debora"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Amsterdam",
+          "addressRegion": "North Holland",
+          "addressCountry": "NL"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.3676,
+          "longitude": 4.9041
+        },
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "Germany"
+          },
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
+          },
+          {
+            "@type": "Country",
+            "name": "Spain"
+          },
+          {
+            "@type": "Country",
+            "name": "France"
+          },
+          {
+            "@type": "Country",
+            "name": "Belgium"
+          },
+          {
+            "@type": "Country",
+            "name": "Switzerland"
+          },
+          {
+            "@type": "Country",
+            "name": "Austria"
+          },
+          {
+            "@type": "Country",
+            "name": "Ireland"
+          }
+        ],
+        "knowsLanguage": [
+          "en",
+          "de",
+          "pt",
+          "nl"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "info@endometriosisresetmethod.com",
+          "telephone": "+31649305670",
+          "contactType": "customer service",
+          "availableLanguage": [
+            "English",
+            "German",
+            "Portuguese",
+            "Dutch"
+          ]
+        },
+        "knowsAbout": [
+          "Endometriosis",
+          "Endometriosis recovery",
+          "Anti-inflammatory nutrition",
+          "Nervous system regulation",
+          "Cycle-aware nutrition",
+          "Hormonal balance",
+          "Pelvic health",
+          "Chronic pain management",
+          "Women's health"
+        ],
+        "slogan": "A quiet reset for the body that has carried too much."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://endometriosisresetmethod.com/#debora",
+        "name": "Débora Dourado",
+        "givenName": "Débora",
+        "familyName": "Dourado",
+        "jobTitle": "Coach de Recuperação da Endometriose",
+        "description": "Fundadora da Endometriosis Reset Method. Psicóloga e coach certificada em nutrição integrativa, saúde hormonal, dor crónica e trauma, com um Certificado de Competência Pedagógica. Nasceu com a predisposição genética para a endometriose e os sintomas começaram aos sete anos; foi diagnosticada apenas aos 31 em estádio IV, acabou acamada e consultou sete especialistas antes de encontrar um que pudesse operá-la e soubesse tratá-la. Reconstruiu o seu corpo através de nutrição, psicoterapia para PTSD, regulação do sistema nervoso, movimento e trabalho emocional, e está hoje totalmente recuperada. Sediada em Amesterdão, Países Baixos.",
+        "image": "https://endometriosisresetmethod.com/assets/img/og-card.png",
+        "url": "https://endometriosisresetmethod.com/",
+        "worksFor": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "founder": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Amsterdam",
+          "addressCountry": "NL"
+        },
+        "knowsLanguage": [
+          "en",
+          "de",
+          "pt",
+          "nl"
+        ],
+        "knowsAbout": [
+          "Endometriosis recovery",
+          "Anti-inflammatory nutrition",
+          "Nervous system regulation",
+          "Cycle-aware nutrition",
+          "Hormonal balance"
+        ],
+        "hasOccupation": {
+          "@type": "Occupation",
+          "name": "Coach de Recuperação da Endometriose",
+          "occupationLocation": {
+            "@type": "City",
+            "name": "Amsterdam"
+          }
+        },
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "degree",
+            "name": "Psychology",
+            "educationalLevel": "University degree"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certification",
+            "name": "Health and Integrative Nutrition Coach"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certification",
+            "name": "Coach em Saúde Hormonal"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certification",
+            "name": "Coach em Dor Crónica"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certification",
+            "name": "Coach com Formação em Trauma"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certification",
+            "name": "Certificado de Competência Pedagógica"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://endometriosisresetmethod.com/pt/#webpage",
+        "url": "https://endometriosisresetmethod.com/pt/",
+        "name": "Endometriosis Reset Method · Um regresso silencioso ao teu corpo",
+        "description": "Um método personalizado de recuperação, de doze semanas, para mulheres que vivem com endometriose. Criado por alguém que o viveu na pele. Começa com uma primeira conversa.",
+        "inLanguage": "pt",
+        "isPartOf": {
+          "@id": "https://endometriosisresetmethod.com/#website"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://endometriosisresetmethod.com/assets/img/og-card.png"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://endometriosisresetmethod.com/#reset-method",
+        "name": "Programa Reset de Endometriose de 12 Semanas",
+        "description": "Um programa personalizado de recuperação de doze semanas para mulheres que vivem com endometriose. Estruturado em torno de três pilares: Nutrir, Regular, Regressar. Começa com uma sessão de abertura de 60 minutos em que a Débora mapeia o padrão particular de cada mulher.",
+        "provider": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "serviceType": "Health and wellness coaching",
+        "category": "Endometriosis recovery coaching",
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Worldwide"
+          }
+        ],
+        "audience": {
+          "@type": "PeopleAudience",
+          "audienceType": "Women living with endometriosis",
+          "suggestedGender": "female"
+        },
+        "offers": {
+          "@type": "Offer",
+          "name": "Reset Method de 12 semanas · 20% de desconto",
+          "description": "Programa completo de recuperação personalizada de 12 semanas para endometriose. Atualmente com 20% de desconto sobre o preço de tabela (€1.800 → €1.440).",
+          "price": "1440.00",
+          "priceCurrency": "EUR",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "1440.00",
+            "priceCurrency": "EUR",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 12,
+              "unitText": "weeks"
+            }
+          },
+          "availability": "https://schema.org/LimitedAvailability",
+          "url": "https://cal.com/debora-dourado/reset-method-kickoff",
+          "category": "Sale"
+        },
+        "url": "https://endometriosisresetmethod.com/pt/#sessions",
+        "inLanguage": "pt"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://endometriosisresetmethod.com/#psychology-session",
+        "name": "Sessão de Psicologia da Saúde da Mulher",
+        "description": "Sessão de psicologia de 60 minutos, informada pelo trauma, conduzida pela Débora Dourado enquanto psicóloga. Foco: trauma, regulação emocional e saúde mental para mulheres que vivem com doença crónica.",
+        "provider": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "serviceType": "Psychology",
+        "category": "Women's health psychology",
+        "audience": {
+          "@type": "PeopleAudience",
+          "audienceType": "Women",
+          "suggestedGender": "female"
+        },
+        "offers": {
+          "@type": "Offer",
+          "name": "Sessão de Psicologia da Saúde da Mulher · 60 minutos",
+          "price": "140.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://cal.com/debora-dourado/womens-health-psychology"
+        },
+        "url": "https://endometriosisresetmethod.com/pt/#sessions",
+        "inLanguage": "pt"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://endometriosisresetmethod.com/#integrative-session",
+        "name": "Sessão Integrativa Individual",
+        "description": "Sessão integrativa de coaching de 90 minutos conduzida pela Débora Dourado. Foco: literacia da dor crónica, regulação do sistema nervoso, saúde hormonal e arquitetura do estilo de vida.",
+        "provider": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "serviceType": "Integrative health coaching",
+        "category": "Integrative health and nutrition coaching",
+        "audience": {
+          "@type": "PeopleAudience",
+          "audienceType": "Women living with chronic pain or endometriosis",
+          "suggestedGender": "female"
+        },
+        "offers": {
+          "@type": "Offer",
+          "name": "Sessão Integrativa Individual · 90 minutos",
+          "price": "170.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://cal.com/debora-dourado/integrative-session"
+        },
+        "url": "https://endometriosisresetmethod.com/pt/#sessions",
+        "inLanguage": "pt"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://endometriosisresetmethod.com/#discovery-call",
+        "name": "Chamada de descoberta gratuita",
+        "description": "Chamada de descoberta gratuita de 15 minutos para perceber se o Reset Method é o caminho certo. Sem pressão, sem guião. Apenas uma conversa calma com a Débora.",
+        "provider": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "serviceType": "Health and wellness consultation",
+        "offers": {
+          "@type": "Offer",
+          "name": "Chamada de descoberta gratuita de 15 minutos",
+          "price": "0.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://endometriosisresetmethod.com/pt/booking"
+        },
+        "url": "https://endometriosisresetmethod.com/pt/booking",
+        "inLanguage": "pt"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Saltar para o conteúdo</a>
+<!-- NAV -->
+<header class="nav">
+  <a href="/pt/" class="nav-brand" aria-label="Endometriosis Reset Method, início">
+    <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+      <path d="M32 12 C 18 22, 18 42, 32 52" />
+      <path d="M32 12 C 46 22, 46 42, 32 52" />
+      <circle cx="32" cy="32" r="1.8" fill="currentColor" stroke="none" />
+    </svg>
+    <span class="nav-brand-text">
+      Endometriosis Reset
+    </span>
+  </a>
+  <a href="/pt/booking#book-form" data-cta="book" class="nav-cta-mobile" aria-label="Marcar conversa de descoberta">Marcar <span aria-hidden="true">→</span></a>
+  <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-drawer">
+    <span class="nav-toggle__line"></span>
+    <span class="nav-toggle__line"></span>
+    <span class="nav-toggle__line"></span>
+  </button>
+  <nav id="nav-drawer">
+    <ul class="nav-links">
+      <li><a href="#story" class="link-underline">História</a></li>
+      <li><a href="#practice" class="link-underline">Prática</a></li>
+      <li><a href="#method" class="link-underline">Método</a></li>
+      <li><a href="#experience" class="link-underline">Percurso</a></li>
+      <li><a href="#about" class="link-underline">Sobre a Débora</a></li>
+      <li><a href="#sessions" class="link-underline">Sessões</a></li>
+      <li><a href="/pt/terms" class="link-underline">Termos</a></li>
+      <li class="nav-cta"><a href="/pt/booking#book-form" data-cta="book" class="btn btn--primary" data-magnetic="0.18">Marcar conversa <span class="btn-arrow">→</span></a></li>
+    </ul>
+  </nav>
+</header>
+<div class="nav-backdrop" aria-hidden="true"></div>
+
+<!-- HERO -->
+<section id="main" class="hero">
+  <canvas class="amb-canvas" aria-hidden="true"></canvas>
+
+  <div class="hero-drifts" aria-hidden="true">
+    <span class="drift">descanso</span>
+    <span class="drift">regresso</span>
+    <span class="drift">lentidão</span>
+    <span class="drift">doze</span>
+    <span class="drift">basta</span>
+    <span class="drift">respiração</span>
+  </div>
+
+  <div class="wrap">
+    <span class="eyebrow hero-eyebrow" data-reveal="rise-soft">Recuperação da endometriose · personalizada</span>
+
+    <h1 class="hero-title" data-split data-reveal="fade">
+      Um <em>recomeço</em> silencioso para o corpo que já carregou demais.
+    </h1>
+
+    <p class="hero-sub" data-reveal style="--reveal-delay: 0.6s;">
+      Um método de doze semanas, criado por alguém que viveu o estádio IV desta doença e regressou dela.
+      Escrito para a mulher que foi empurrada de especialista em especialista, a quem se disse para continuar a esperar, continuar a medicar-se, continuar a pedir desculpa pela sua própria dor.
+    </p>
+
+    <div class="hero-actions" data-reveal style="--reveal-delay: 0.8s;">
+      <a href="/pt/booking#book-form" data-cta="book" class="btn btn--primary btn--center" data-magnetic="0.22">Começar uma primeira conversa <span class="btn-arrow">→</span></a>
+      <a href="#story" class="btn btn--ghost btn--center" data-magnetic="0.22">Ler a minha história</a>
+    </div>
+  </div>
+
+  <svg class="hero-bloom" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" aria-hidden="true">
+    <ellipse cx="100" cy="100" rx="18" ry="78"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(30 100 100)"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(60 100 100)"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(90 100 100)"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(120 100 100)"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(150 100 100)"/>
+    <circle cx="100" cy="100" r="92"/>
+    <circle cx="100" cy="100" r="3" fill="currentColor" stroke="none"/>
+  </svg>
+
+  <svg class="hero-blob" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" aria-hidden="true">
+    <path d="M 300 60 C 420 70, 520 140, 540 260 C 560 380, 470 480, 350 520 C 230 560, 120 510, 70 400 C 20 290, 80 170, 180 110 C 220 86, 260 64, 300 60 Z"/>
+  </svg>
+
+  <div class="hero-meta">
+    <span><span class="meta-line"></span>Amesterdão</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">descansar <span class="marquee-dot"></span> restaurar <span class="marquee-dot"></span> realinhar <span class="marquee-dot"></span> regressar <span class="marquee-dot"></span></span>
+    <span class="marquee-item">descansar <span class="marquee-dot"></span> restaurar <span class="marquee-dot"></span> realinhar <span class="marquee-dot"></span> regressar <span class="marquee-dot"></span></span>
+    <span class="marquee-item">descansar <span class="marquee-dot"></span> restaurar <span class="marquee-dot"></span> realinhar <span class="marquee-dot"></span> regressar <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- RECOGNITION -->
+<section id="recognition" class="recognition section-pad-l">
+  <div class="wrap">
+    <div class="text-center mb-l" data-reveal>
+      <span class="eyebrow">Antes de tudo isto ter um nome</span>
+      <h2 class="mt-s" data-split data-reveal="fade">Talvez te reconheças aqui.</h2>
+    </div>
+
+    <div class="recognition-prose" style="max-width: 40rem; margin: 0 auto;">
+      <p data-reveal style="--reveal-delay: 0.15s;">
+        Estás constantemente a gerir a dor, mesmo quando, por fora, pareces estar bem. Aprendeste a empurrar para a frente, e aprendeste o que isso te custa.
+      </p>
+      <p data-reveal style="--reveal-delay: 0.25s;">
+        Estás cansada de uma maneira que o descanso não resolve. Não é o cansaço do corpo. É o mais profundo.
+      </p>
+      <p data-reveal style="--reveal-delay: 0.35s;">
+        Foste desvalorizada, mais do que uma vez. Algures pelo caminho, começaste a duvidar do teu próprio corpo. Uma parte de ti calou-se sobre a dor, porque ninguém sabia o que fazer com ela.
+      </p>
+      <p data-reveal style="--reveal-delay: 0.45s;">
+        Há um medo pequeno e constante em relação ao futuro. A tua saúde. A tua fertilidade. Se conseguirás manter a vida que construíste. Se conseguirás construir aquela que querias.
+      </p>
+      <p data-reveal style="--reveal-delay: 0.55s;">
+        E há dias em que, quando o teu corpo não consegue dar o que o dia te pede, carregas uma culpa silenciosa. Como se o corpo te tivesse falhado a <em>ti</em>, em vez do contrário.
+      </p>
+      <p class="recognition-close" data-reveal style="--reveal-delay: 0.7s;">
+        Se alguma destas coisas mora na tua semana, estás no sítio certo.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats stats--editorial section-pad-l">
+  <div class="wrap">
+    <header class="stats-header">
+      <span class="eyebrow" data-reveal>Porque é que isto importa</span>
+      <h2 class="mt-s" data-split data-reveal="fade">A endometriose é comum. <em>O cuidado para ela, não.</em></h2>
+    </header>
+
+    <div class="stats-prose">
+      <p class="stats-line" data-reveal data-cursor="hover">
+        <span class="stats-line__num"><span data-count="190">190</span><span class="stats-line__unit">mi</span></span>
+        <span class="stats-line__copy">de mulheres carregam isto <span class="stats-line__faint">pelo mundo fora</span>, cerca de uma em cada dez em idade reprodutiva.</span>
+      </p>
+      <p class="stats-line" data-reveal data-cursor="hover" style="--reveal-delay: 0.18s;">
+        <span class="stats-line__num"><span data-count="7.5" data-count-dur="2200">7,5</span><span class="stats-line__unit">anos</span></span>
+        <span class="stats-line__copy">a espera média <span class="stats-line__faint">antes de a sua dor ter um nome</span>. A maioria das mulheres foi desvalorizada mais do que uma vez.</span>
+      </p>
+      <p class="stats-line" data-reveal data-cursor="hover" style="--reveal-delay: 0.36s;">
+        <span class="stats-line__num"><span data-count="12">12</span><span class="stats-line__unit">sem</span></span>
+        <span class="stats-line__copy">o Reset, usado de forma diferente: <em>nutrir, regular, regressar</em>, um ciclo lento de cada vez.</span>
+      </p>
+    </div>
+
+    <svg class="stats-ornament" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" aria-hidden="true">
+      <ellipse cx="200" cy="200" rx="180" ry="100"/>
+      <ellipse cx="200" cy="200" rx="100" ry="180"/>
+      <circle cx="200" cy="200" r="3" fill="currentColor" stroke="none"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="story section-pad-l">
+  <div class="wrap">
+    <div class="story-grid">
+      <figure class="story-visual story-visual--rub img-reveal" data-reveal="fade" data-cursor="image" data-rub>
+        <img class="story-visual__photo" src="/assets/img/debora-portrait.jpg?v=2" alt="Débora Dourado, fundadora da Endometriosis Reset Method." width="600" height="800" fetchpriority="high" decoding="async" />
+        <div class="story-visual__scrim" aria-hidden="true"></div>
+        <div class="visual-overlay"></div>
+        <figcaption>Débora · Amesterdão</figcaption>
+        <span class="rub-hint" aria-hidden="true">passa por cima para ver mais perto</span>
+      </figure>
+
+      <div class="story-content">
+        <span class="eyebrow" data-reveal>A parte honesta</span>
+        <h2 data-split data-reveal="fade">Vivi esta doença no seu último estádio. E voltei.</h2>
+        <p data-reveal style="--reveal-delay: 0.2s;">
+          Nasci com a predisposição genética. Os sintomas começaram quando tinha sete anos. Apenas não sabia o que eram.
+        </p>
+        <p data-reveal style="--reveal-delay: 0.25s;">
+          Durante a maior parte da minha vida, os médicos trataram os sintomas. Nenhum encontrou a causa. Foi preciso eu ter 31 anos, e foi preciso uma hérnia discal recusar-se a sarar, antes que alguém desse à dor o seu verdadeiro nome. Nessa altura já estava no estádio final. A doença tivera décadas para levar o que quisesse, e levou.
+        </p>
+        <p data-reveal style="--reveal-delay: 0.3s;">
+          No fim estava acamada. Em alguns dias não conseguia tomar duche sozinha. Alguns especialistas recusaram-se a tratar-me porque a doença estava demasiado avançada e eu era demasiado nova. Tornei-me cobaia de tratamentos agressivos que me tiraram a densidade óssea, o cabelo e, no fim, o sistema nervoso. No final tinha um PTSD tão forte que não suportava ser tocada, não suportava ser observada, entrava em pânico só de pensar em mais uma sala de consultas.
+        </p>
+        <p data-reveal style="--reveal-delay: 0.35s;">
+          Foram precisos sete especialistas. O sétimo foi o que conseguiu operar-me, e o que finalmente soube tratar-me.
+        </p>
+
+        <blockquote class="pullquote" data-reveal="fade" style="--reveal-delay: 0.4s;">
+          O que eu precisava nessa altura era de uma pessoa que tivesse passado por isto. Então tornei-me nela, para outra mulher.
+        </blockquote>
+
+        <p data-reveal style="--reveal-delay: 0.45s;">
+          Reconstruí o meu corpo pelo caminho longo. Nutrição, terapia hormonal, psicoterapia para PTSD, regulação do sistema nervoso, movimento, sono, o trabalho emocional sem brilho de perdoar a um corpo que me andava a falhar. Resultou. Devagar, com firmeza, por inteiro.
+        </p>
+        <p data-reveal style="--reveal-delay: 0.5s;">
+          Hoje estou totalmente recuperada. Vivo a vida que esta doença tentou manter longe de mim. E em paralelo com a minha própria recuperação formei-me naquilo que gostava que me tivessem dado no início de tudo isto - psicologia, nutrição, dor crónica, trauma, o ensino de tudo isso - para que nenhuma mulher que me encontre tenha de encontrar a saída sozinha, como eu tive.
+        </p>
+        <p data-reveal style="--reveal-delay: 0.55s;">
+          Não sou o teu médico. Sou uma mulher que viveu dentro deste corpo antes de ti, e que passou anos a estudar os caminhos de volta à própria vida. O método que partilho é uma estrutura, não uma receita, e cada mulher com quem trabalho constrói o seu próprio caminho dentro dele.
+        </p>
+        <p class="signature" data-reveal style="--reveal-delay: 0.6s;">Débora.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE & TRAINING -->
+<section id="practice" class="practice section-pad">
+  <div class="wrap">
+    <div class="practice-grid">
+      <header class="practice-header">
+        <span class="eyebrow" data-reveal>Prática &amp; formação</span>
+        <h2 data-split data-reveal="fade">Vivi isto. E também me <em>formei durante anos</em> para o saber ensinar.</h2>
+        <p class="practice-lede" data-reveal style="--reveal-delay: 0.2s;">Psicóloga de formação. Coach em cinco disciplinas, com certificação para ensinar e traduzir este trabalho numa estrutura onde as mulheres podem viver.</p>
+      </header>
+
+      <div>
+        <ol class="creds" role="list">
+          <li class="cred" data-reveal style="--reveal-delay: 0.05s;">
+            <svg class="cred-mark" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M 0 -16 C -11 -8, -11 8, 0 16"/>
+              <path d="M 0 -16 C  11 -8,  11 8, 0 16"/>
+              <circle cx="0" cy="0" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <div class="cred-body">
+              <span class="cred-name">Psicóloga</span>
+              <span class="cred-context">Licenciatura universitária. O enquadramento com que penso.</span>
+            </div>
+          </li>
+
+          <li class="cred" data-reveal style="--reveal-delay: 0.12s;">
+            <svg class="cred-mark" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" aria-hidden="true">
+              <circle cx="0" cy="0" r="15"/>
+              <circle cx="0" cy="0" r="2.2" fill="currentColor" stroke="none"/>
+              <line x1="0" y1="-15" x2="0" y2="-19"/>
+            </svg>
+            <div class="cred-body">
+              <span class="cred-name">Coach em Saúde e Nutrição Integrativa</span>
+              <span class="cred-context">Alimentação anti-inflamatória, moldada ao teu ciclo, à tua cultura, à tua cozinha.</span>
+            </div>
+          </li>
+
+          <li class="cred" data-reveal style="--reveal-delay: 0.19s;">
+            <svg class="cred-mark" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M -18 0 C -12 -12, -6 -12, 0 0 C 6 12, 12 12, 18 0"/>
+            </svg>
+            <div class="cred-body">
+              <span class="cred-name">Coach em Saúde Hormonal</span>
+              <span class="cred-context">Ler os ritmos do corpo, e o que os perturba.</span>
+            </div>
+          </li>
+
+          <li class="cred" data-reveal style="--reveal-delay: 0.26s;">
+            <svg class="cred-mark" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" aria-hidden="true">
+              <line x1="-17" y1="0" x2="-7" y2="0"/>
+              <line x1="-3"  y1="0" x2="6"  y2="0" opacity="0.55"/>
+              <line x1="10"  y1="0" x2="17" y2="0" opacity="0.25"/>
+            </svg>
+            <div class="cred-body">
+              <span class="cred-name">Coach em Dor Crónica</span>
+              <span class="cred-context">Literacia da dor, ritmo, segurança do sistema nervoso.</span>
+            </div>
+          </li>
+
+          <li class="cred" data-reveal style="--reveal-delay: 0.33s;">
+            <svg class="cred-mark" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M 16 0 A 16 16 0 0 1 -16 0 A 12 12 0 0 0 12 0 A 8 8 0 0 1 -8 0 A 4 4 0 0 0 4 0"/>
+            </svg>
+            <div class="cred-body">
+              <span class="cred-name">Coach com Formação em Trauma</span>
+              <span class="cred-context">Acolher a história do corpo sem o re-traumatizar.</span>
+            </div>
+          </li>
+
+          <li class="cred" data-reveal style="--reveal-delay: 0.40s;">
+            <svg class="cred-mark" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M -16 -3 C -8 -10, 8 -10, 16 -3"/>
+              <path d="M -16  3 C -8  10, 8  10, 16  3"/>
+              <line x1="0" y1="-7" x2="0" y2="7" opacity="0.45"/>
+            </svg>
+            <div class="cred-body">
+              <span class="cred-name">Certificado de Competência Pedagógica</span>
+              <span class="cred-context">Formada para ensinar o método, não apenas para o saber.</span>
+            </div>
+          </li>
+        </ol>
+
+        <p class="practice-coda">seis certificações · uma prática</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section id="method" class="method method--diagram section-pad-l">
+  <div class="wrap">
+    <header class="method-header">
+      <div>
+        <span class="eyebrow" data-reveal>O Reset Method</span>
+        <h2 data-split data-reveal="fade">Doze semanas. <em>Três pilares silenciosos.</em> Um corpo a voltar a casa.</h2>
+      </div>
+      <p data-reveal style="--reveal-delay: 0.2s;">
+        Esta é a estrutura que eu gostava que alguém me tivesse entregado. Um programa personalizado de doze semanas, moldado ao teu corpo, à tua história, à vida à tua volta. Andamos devagar porque o corpo lembra-se da lentidão, e porque nada de verdadeiro foi feito à pressa.
+      </p>
+    </header>
+
+    <div class="method-diagram-wrap">
+
+      <article class="method-leg method-leg--nourish" data-reveal>
+        <span class="method-leg__num">i.</span>
+        <h3>Nutrir</h3>
+        <p>Um ritmo alimentar anti-inflamatório, moldado ao teu ciclo, à tua cultura, à tua cozinha. Alguns alimentos recuam ao início — gradualmente, nunca até à ortorexia. Apenas uma relação mais calma com os alimentos que acalmam o teu corpo.</p>
+      </article>
+
+      <article class="method-leg method-leg--regulate" data-reveal style="--reveal-delay: 0.15s;">
+        <span class="method-leg__num">ii.</span>
+        <h3>Regular</h3>
+        <p>Práticas para o sistema nervoso, respiração, arquitetura do sono e movimento suave. Ensinamos o teu corpo que está em segurança, porque o trabalho imunitário não pode começar enquanto o corpo não acreditar nisso.</p>
+      </article>
+
+      <article class="method-leg method-leg--return" data-reveal style="--reveal-delay: 0.3s;">
+        <span class="method-leg__num">iii.</span>
+        <h3>Regressar</h3>
+        <p>Voltar a deixar entrar energia, trabalho, intimidade, ambição. A recuperação não é só a ausência de dor. É a presença de uma vida em que tu realmente queres estar.</p>
+      </article>
+
+      <svg class="method-diagram draw-on-scroll" data-reveal="fade" viewBox="-260 -260 520 520" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" aria-hidden="true">
+        <path class="method-arc method-arc--outer" d="M 220 0 A 220 220 0 1 1 -155.56 -155.56" />
+        <path class="method-arc method-arc--middle" d="M 160 0 A 160 160 0 1 1 -113.14 -113.14" />
+        <path class="method-arc method-arc--inner" d="M 100 0 A 100 100 0 1 1 -70.71 -70.71" />
+        <g class="method-seed">
+          <path d="M 0 -32 C -22 -10, -22 10, 0 32" />
+          <path d="M 0 -32 C  22 -10,  22 10, 0 32" />
+          <circle cx="0" cy="0" r="1.6" fill="currentColor" stroke="none"/>
+        </g>
+        <circle class="arc-pearl arc-pearl--inner" cx="100" cy="0" r="3" fill="currentColor" stroke="none"/>
+        <circle class="arc-pearl arc-pearl--middle" cx="160" cy="0" r="3" fill="currentColor" stroke="none"/>
+        <circle class="arc-pearl arc-pearl--outer" cx="220" cy="0" r="3" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="experience section-pad">
+  <div class="wrap">
+    <div class="exp-grid">
+      <div>
+        <span class="eyebrow" data-reveal>Dentro do método</span>
+        <h2 data-split data-reveal="fade">Aquilo por que vais passar, semana a semana.</h2>
+        <p class="mt-m" data-reveal style="--reveal-delay: 0.2s;">
+          Cada programa é construído para uma mulher, mas a viagem tem marcos familiares. Estas são as portas pelas quais passamos juntas.
+        </p>
+      </div>
+
+      <ol class="exp-list">
+        <li class="exp-item" data-reveal>
+          <span class="exp-num">01</span>
+          <div class="exp-content">
+            <h4>Escutar o padrão</h4>
+            <p>Começamos por um mapeamento profundo: sintomas, ciclo, histórico, sono, stress, os alimentos de que o teu corpo não gosta. Ainda nada prescritivo. Só escutar.</p>
+          </div>
+        </li>
+        <li class="exp-item" data-reveal>
+          <span class="exp-num">02</span>
+          <div class="exp-content">
+            <h4>Acalmar a inflamação</h4>
+            <p>Um realinhamento alimentar suave, construído sobre aquilo que o teu corpo já aceita, conjugado com ritmos anti-inflamatórios que reduzem as crises sem a fadiga da restrição.</p>
+          </div>
+        </li>
+        <li class="exp-item" data-reveal>
+          <span class="exp-num">03</span>
+          <div class="exp-content">
+            <h4>Reequilíbrio hormonal</h4>
+            <p>Nutrição atenta ao ciclo, reposição de micronutrientes, apoio ao fígado e ao intestino: a infraestrutura sem glamour que a maioria dos planos salta.</p>
+          </div>
+        </li>
+        <li class="exp-item" data-reveal>
+          <span class="exp-num">04</span>
+          <div class="exp-content">
+            <h4>Regulação do sistema nervoso</h4>
+            <p>Respiração, sono, práticas somáticas que ensinam o teu corpo que a ameaça crónica acabou. A dor frequentemente suaviza aqui, antes de mais alguma coisa se mover.</p>
+          </div>
+        </li>
+        <li class="exp-item" data-reveal>
+          <span class="exp-num">05</span>
+          <div class="exp-content">
+            <h4>Movimento que restaura</h4>
+            <p>Não é treino. É movimento escolhido para a tua fase, a tua energia, o teu dia. A força regressa como efeito secundário da suavidade, não como objetivo.</p>
+          </div>
+        </li>
+        <li class="exp-item" data-reveal>
+          <span class="exp-num">06</span>
+          <div class="exp-content">
+            <h4>O regresso a uma vida</h4>
+            <p>Trabalho, relações, planos que deixaste de te permitir fazer. Fechamos o programa com um protocolo pessoal para que o trabalho continue sem mim.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="audience section-pad">
+  <div class="wrap">
+    <div class="text-center mb-l" data-reveal>
+      <span class="eyebrow">Um filtro honesto</span>
+      <h2 class="mt-s" data-split data-reveal="fade">Para quem é este trabalho.</h2>
+    </div>
+
+    <div class="audience-grid">
+      <div class="audience-col" data-reveal>
+        <h3><span class="mark"></span>Isto é para ti se</h3>
+        <ul>
+          <li>foste diagnosticada com endometriose em qualquer estádio, ou suspeitas fortemente que tens.</li>
+          <li>estás cansada de ouvir que as tuas únicas opções são medicamentos fortes para a dor ou estar numa lista de espera durante anos para encontrar ajuda.</li>
+          <li>estás disponível para fazer um trabalho lento e estrutural ao longo de doze semanas.</li>
+          <li>queres uma equipa especializada para percorrer este caminho contigo.</li>
+          <li>estás pronta para voltar a tratar o teu corpo como parceiro.</li>
+        </ul>
+      </div>
+      <div class="audience-col" data-reveal style="--reveal-delay: 0.15s;">
+        <h3><span class="mark mark--alt"></span>Isto não é para ti se</h3>
+        <ul>
+          <li>procuras uma solução rápida ou um único suplemento.</li>
+          <li>queres um diagnóstico médico ou cuidados farmacológicos. Esse é o papel do teu médico.</li>
+          <li>não estás pronta para olhar honestamente para o sono, o stress, a comida ou o descanso.</li>
+          <li>queres um programa que possas fazer durante uma semana e pôr de parte.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about section-pad-l">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-portrait img-reveal" data-reveal data-cursor="image" data-parallax="0.05">
+        <img src="/assets/img/debora-portrait.jpg?v=2" alt="Débora Dourado, fundadora da Endometriosis Reset Method." width="600" height="800" loading="lazy" decoding="async" />
+        <div class="portrait-grain"></div>
+        <div class="about-name">
+          Débora Dourado
+          <small>Fundadora · Endometriosis Reset Method</small>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <span class="eyebrow" data-reveal>Sobre a Débora</span>
+        <h2 data-split data-reveal="fade">Uma praticante que estudou isto de dentro do próprio corpo.</h2>
+        <p data-reveal style="--reveal-delay: 0.2s;">
+          Sou a Débora, vivo em Amesterdão. Não substituo o teu médico; sou a pessoa que terias querido contigo na sala de espera. Construí o Reset Method a partir de cada protocolo que finalmente resultou no meu próprio corpo, e formei-me em cada uma das suas partes até o conseguir ensinar.
+        </p>
+        <p data-reveal style="--reveal-delay: 0.3s;">
+          Sou honesta sobre o que sou e o que não sou. Conto às mulheres as coisas que gostava que me tivessem dito mais cedo. Aceito poucas clientes de cada vez. A recuperação é um trabalho íntimo, e recuso-me a fazê-lo em escala.
+        </p>
+
+        <div class="about-creds" data-reveal style="--reveal-delay: 0.4s;">
+          <span class="cred-pill" data-cursor="hover">Recuperação da endometriose</span>
+          <span class="cred-pill" data-cursor="hover">Trabalho com o sistema nervoso</span>
+          <span class="cred-pill" data-cursor="hover">Experiência vivida · estádio IV</span>
+          <span class="cred-pill" data-cursor="hover">Psicóloga</span>
+          <span class="cred-pill" data-cursor="hover">Coach em Saúde e Nutrição Integrativa</span>
+          <span class="cred-pill" data-cursor="hover">Coach em Saúde Hormonal</span>
+          <span class="cred-pill" data-cursor="hover">Coach em Dor Crónica</span>
+          <span class="cred-pill" data-cursor="hover">Coach com Formação em Trauma</span>
+          <span class="cred-pill" data-cursor="hover">Certificado de Competência Pedagógica</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NETWORK -->
+<section class="network section-pad-l">
+  <div class="wrap">
+    <header class="network-header text-center">
+      <span class="eyebrow" data-reveal>Aquilo que não existe em mais lado nenhum</span>
+      <h2 class="mt-s" data-split data-reveal="fade">A equipa que construí, porque ninguém a tinha construído.</h2>
+      <p class="mt-m" data-reveal style="--reveal-delay: 0.2s;">
+        Quando precisei deste tipo de cuidado, não o consegui encontrar. Então construí-o, devagar, à mão, um profissional de cada vez. Uma nutricionista que percebe o corpo antes, durante e depois da cirurgia. Um psicoterapeuta formado para o PTSD que esta doença deixa atrás de si. Uma fisioterapeuta de pavimento pélvico para o que a alimentação e a regulação não conseguem soltar. A equipa que conheço pessoalmente, chamada apenas quando o trabalho pede. Não és tu a fazer os telefonemas. Não és tu a correr atrás de encaminhamentos. O caminho pesado já não é teu para o fazeres sozinha.
+      </p>
+    </header>
+
+    <ul class="network-roll">
+      <li class="network-row" data-reveal>
+        <span class="network-num">i.</span>
+        <div class="network-text">
+          <h4 class="network-name">Nutricionista para acompanhamento antes, durante e depois da cirurgia</h4>
+          <p class="network-desc">Nutrição personalizada ao longo de todo o percurso cirúrgico: preparar o corpo antes, sustentá-lo durante o procedimento e reconstruí-lo do outro lado. Combustível de reparação, não apenas comida.</p>
+        </div>
+      </li>
+      <li class="network-row" data-reveal>
+        <span class="network-num">ii.</span>
+        <div class="network-text">
+          <h4 class="network-name">Psicoterapia para PTSD</h4>
+          <p class="network-desc">Psicoterapia para a Perturbação de Stress Pós-Traumático (PTSD) que esta doença deixa atrás de si. Para os anos de não ser ouvida, o medo da próxima crise e para a relação que uma mulher constrói com a sua própria dor.</p>
+        </div>
+      </li>
+      <li class="network-row" data-reveal>
+        <span class="network-num">iii.</span>
+        <div class="network-text">
+          <h4 class="network-name">Fisioterapeuta de pavimento pélvico</h4>
+          <p class="network-desc">Trabalho pélvico manual, interno e externo, para a tensão muscular e fascial profunda que a endometriose pode prender no corpo. Chamada quando a pélvis precisa de mais do que a nutrição, a regulação ou a terapia conseguem libertar.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <svg class="network-ornament" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.4" stroke-linecap="round" aria-hidden="true">
+    <circle cx="100" cy="100" r="92"/>
+    <circle cx="100" cy="100" r="62"/>
+    <circle cx="100" cy="100" r="32"/>
+  </svg>
+</section>
+
+<!-- PACKAGES -->
+<section id="sessions" class="packages section-pad-l">
+  <div class="wrap">
+    <header class="packages-header">
+      <span class="eyebrow" data-reveal>Começar o trabalho</span>
+      <span class="packages-secure" data-reveal>
+        <svg class="packages-secure__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="10" rx="1.5"/>
+          <path d="M8 11 V 7 a 4 4 0 0 1 8 0 v 4"/>
+        </svg>
+        Pagamentos seguros
+      </span>
+      <h2 data-split data-reveal="fade">Três portas. <em>Um corpo a voltar a casa.</em></h2>
+      <p class="lede" data-reveal style="--reveal-delay: 0.2s;">
+        Escolhe a porta para a qual o teu corpo está pronto. Cada sessão é conduzida individualmente pela Débora, com 10% do valor total da reserva para garantir o tempo, e marcada diretamente através do seu calendário.
+      </p>
+    </header>
+
+    <div class="packages-grid">
+
+      <article class="pkg-card" data-reveal>
+        <span class="pkg-num">i.</span>
+        <h3 class="pkg-title"><em>Psicologia</em> da Saúde da Mulher</h3>
+        <p class="pkg-tag">Trauma · regulação emocional · saúde mental</p>
+        <div class="pkg-meta">
+          <span class="pkg-meta__item">
+            <svg class="pkg-icon" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="0" cy="0" r="9.5"/><path d="M0 -5 V 0 L 4 3"/></svg>
+            <span>60 minutos</span>
+          </span>
+          <span class="pkg-meta__item">
+            <svg class="pkg-icon" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="-9" y="-6" width="14" height="12" rx="1.5"/><path d="M5 -2 L 10 -5 V 5 L 5 2 Z"/></svg>
+            <span>Sessão por vídeo</span>
+          </span>
+        </div>
+        <p class="pkg-desc">Para a mulher cujo corpo tem carregado o que a sua mente não conseguiu dizer. Uma sessão de psicologia informada pelo trauma, dada pela Débora enquanto psicóloga.</p>
+        <ul class="pkg-incl">
+          <li>Hora individual de psicologia informada pelo trauma</li>
+          <li>Espaço para o luto, a raiva, o peso da doença crónica</li>
+          <li>Ferramentas de regulação para levares contigo durante a semana</li>
+        </ul>
+        <div class="pkg-actions">
+          <a href="https://cal.com/debora-dourado/womens-health-portugues" data-pkg-book="psychology" data-cta="book-psychology" class="btn btn--primary pkg-cta" data-magnetic="0.22" target="_blank" rel="noopener">Marcar esta sessão <span class="btn-arrow">→</span></a>
+          <span class="discover-or" aria-hidden="true">ou</span>
+          <a href="https://wa.me/31649305670" data-cta="whatsapp-psychology" class="btn btn--whatsapp pkg-cta" data-magnetic="0.22" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Fala comigo no WhatsApp <span class="btn-arrow">→</span></a>
+        </div>
+      </article>
+
+      <article class="pkg-card" data-reveal style="--reveal-delay: 0.12s;">
+        <span class="pkg-num">ii.</span>
+        <h3 class="pkg-title">Sessão <em>Integrativa</em> Individual</h3>
+        <p class="pkg-tag">Dor crónica · sistema nervoso · saúde hormonal · estilo de vida</p>
+        <div class="pkg-meta">
+          <span class="pkg-meta__item">
+            <svg class="pkg-icon" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="0" cy="0" r="9.5"/><path d="M0 -5 V 0 L 4 3"/></svg>
+            <span>90 minutos</span>
+          </span>
+          <span class="pkg-meta__item">
+            <svg class="pkg-icon" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="-9" y="-6" width="14" height="12" rx="1.5"/><path d="M5 -2 L 10 -5 V 5 L 5 2 Z"/></svg>
+            <span>Sessão por vídeo</span>
+          </span>
+        </div>
+        <p class="pkg-desc">Noventa minutos de trabalho integrativo: literacia da dor, regulação do sistema nervoso, padrões hormonais e a arquitetura de estilo de vida pouco glamorosa que reconstrói o corpo em silêncio.</p>
+        <ul class="pkg-incl">
+          <li>Revisão pessoal da dor, ciclo, sono, energia</li>
+          <li>Nutrição anti-inflamatória feita para a tua cozinha</li>
+          <li>Um pequeno protocolo que podes começar na mesma semana</li>
+        </ul>
+        <div class="pkg-actions">
+          <a href="https://cal.com/debora-dourado/integrative-session-portugues" data-pkg-book="integrative" data-cta="book-integrative" class="btn btn--primary pkg-cta" data-magnetic="0.22" target="_blank" rel="noopener">Marcar esta sessão <span class="btn-arrow">→</span></a>
+          <span class="discover-or" aria-hidden="true">ou</span>
+          <a href="https://wa.me/31649305670" data-cta="whatsapp-integrative" class="btn btn--whatsapp pkg-cta" data-magnetic="0.22" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Fala comigo no WhatsApp <span class="btn-arrow">→</span></a>
+        </div>
+      </article>
+
+      <article class="pkg-card pkg-card--featured" data-reveal style="--reveal-delay: 0.24s;">
+        <span class="pkg-num">iii.</span>
+        <h3 class="pkg-title">O <em>Reset Method</em> de 12 semanas</h3>
+        <p class="pkg-tag">Três pilares · Nutrir, Regular, Regressar</p>
+        <div class="pkg-meta">
+          <span class="pkg-meta__item">
+            <svg class="pkg-icon" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="0" cy="0" r="9.5"/><path d="M0 -5 V 0 L 4 3"/></svg>
+            <span>Sessão de abertura · 60 min</span>
+          </span>
+          <span class="pkg-meta__item">
+            <svg class="pkg-icon" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="-9" y="-8" width="18" height="16" rx="1.5"/><line x1="-9" y1="-3" x2="9" y2="-3"/><line x1="-4" y1="-10" x2="-4" y2="-6"/><line x1="4" y1="-10" x2="4" y2="-6"/></svg>
+            <span>12 semanas de recuperação guiada</span>
+          </span>
+        </div>
+        <p class="pkg-desc">A recuperação personalizada completa de doze semanas. O trabalho começa com uma sessão de abertura silenciosa onde a Débora mapeia o padrão particular do teu corpo, e depois desenrola-se semana a semana.</p>
+        <ul class="pkg-incl">
+          <li>Sessão de abertura de 60 minutos · o mapa</li>
+          <li>Doze semanas de trabalho individual, check-ins semanais</li>
+          <li>Apoio por WhatsApp entre sessões</li>
+          <li>Plano personalizado de nutrição, regulação e movimento</li>
+          <li>Acesso ao círculo de especialistas de confiança da Débora quando necessário</li>
+        </ul>
+        <div class="pkg-actions">
+          <span class="pkg-save">20% de desconto</span>
+          <a href="https://cal.com/debora-dourado/reset-method-kickoff-portugues" data-pkg-book="reset" data-cta="book-reset" class="btn btn--primary pkg-cta" data-magnetic="0.22" target="_blank" rel="noopener">Começar o Reset <span class="btn-arrow">→</span></a>
+          <span class="discover-or" aria-hidden="true">ou</span>
+          <a href="https://wa.me/31649305670" data-cta="whatsapp-reset" class="btn btn--whatsapp pkg-cta" data-magnetic="0.22" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Fala comigo no WhatsApp <span class="btn-arrow">→</span></a>
+        </div>
+      </article>
+
+    </div>
+
+    <aside class="packages-discover" data-reveal>
+      <span class="packages-discover__eyebrow">Não tens a certeza de qual é o teu caminho?</span>
+      <h3>Começa com uma <em>chamada de descoberta gratuita</em>.</h3>
+      <span class="packages-discover__free">Gratuita · 15 minutos · sem pressão</span>
+      <p>Uma conversa calma com a Débora sobre onde o teu corpo está, onde gostarias que estivesse, e qual a porta certa para ti. Se o Reset não for a tua forma, ela vai dizer-te.</p>
+      <div class="discover-actions">
+        <a href="/pt/booking#book-form" data-cta="book-discovery" class="btn btn--center" data-magnetic="0.22">Marcar a tua chamada gratuita <span class="btn-arrow">→</span></a>
+        <span class="discover-or" aria-hidden="true">ou</span>
+        <a href="https://wa.me/31649305670" data-cta="whatsapp" class="btn btn--whatsapp btn--icon-left" data-magnetic="0.22" target="_blank" rel="noopener">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Fala comigo no WhatsApp
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-final section-pad-l">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Começar com suavidade</span>
+    <h2 data-split data-reveal="fade">Há um caminho de volta. <em>Vamos falar sobre o teu.</em></h2>
+    <p data-reveal style="--reveal-delay: 0.2s; max-width: 36rem; color: rgba(244,236,221,0.78);">
+      Uma primeira conversa são quinze minutos silenciosos. Sem pressão, sem guião. Apenas uma conversa sobre onde está o teu corpo, onde gostarias que ele chegasse, e se o Reset é a forma certa para ti.
+    </p>
+    <div class="mt-l" data-reveal style="--reveal-delay: 0.4s;">
+      <a href="/pt/booking#book-form" data-cta="book" class="btn btn--center" data-magnetic="0.22">Marcar a tua primeira conversa <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-wordmark" data-reveal="fade">
+      Endometriosis <span class="serif-italic-clay">Reset</span> Method.
+    </div>
+
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/pt/" class="nav-brand" aria-label="Início">
+          <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M32 12 C 18 22, 18 42, 32 52" />
+            <path d="M32 12 C 46 22, 46 42, 32 52" />
+            <circle cx="32" cy="32" r="1.8" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="nav-brand-text">
+            Endometriosis Reset
+            <small>Method</small>
+          </span>
+        </a>
+        <p>Um método de recuperação de doze semanas para mulheres que vivem com endometriose. Criado em Amesterdão, ensinado uma mulher de cada vez.</p>
+      </div>
+
+      <div class="foot-col">
+        <h5>Site</h5>
+        <ul>
+          <li><a href="/pt/" class="link-underline">Início</a></li>
+          <li><a href="#story" class="link-underline">História</a></li>
+          <li><a href="#practice" class="link-underline">Prática</a></li>
+          <li><a href="#method" class="link-underline">Método</a></li>
+          <li><a href="#about" class="link-underline">Sobre</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h5>Começar</h5>
+        <ul>
+          <li><a href="#sessions" class="link-underline">Sessões e preços</a></li>
+          <li><a href="/pt/booking#book-form" data-cta="book" class="link-underline">Chamada gratuita</a></li>
+          <li><a href="/pt/terms" class="link-underline">Termos e condições</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h5>Contacta-me</h5>
+        <ul>
+          <li><a href="mailto:info@endometriosisresetmethod.com" class="link-underline">info@endometriosisresetmethod.com</a></li>
+          <li><a href="https://wa.me/31649305670" class="link-underline" target="_blank" rel="noopener">WhatsApp · +31 6 49 30 56 70</a></li>
+          <li><a href="https://endometriosisresetmethod.com" class="link-underline">endometriosisresetmethod.com</a></li>
+          <li><span style="color: var(--taupe);">Amesterdão · Países Baixos</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Endometriosis Reset Method · Débora Dourado</span>
+      <span>Este site é informativo e não constitui aconselhamento médico.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

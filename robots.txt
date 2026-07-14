@@ -1,0 +1,70 @@
+# Endometriosis Reset Method · robots.txt
+# https://endometriosisresetmethod.com
+
+# All crawlers · indexable content
+User-agent: *
+Allow: /
+Disallow: /booking-confirmed
+Disallow: /booking-canceled
+Disallow: /de/booking-confirmed
+Disallow: /de/booking-canceled
+Disallow: /pt/booking-confirmed
+Disallow: /pt/booking-canceled
+Disallow: /nl/booking-confirmed
+Disallow: /nl/booking-canceled
+Disallow: /api/
+
+# AI / generative engines · explicit allow for citations
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+# Sitemap
+Sitemap: https://endometriosisresetmethod.com/sitemap.xml

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <path d="M 300 60
+           C 420 70, 520 140, 540 260
+           C 560 380, 470 480, 350 520
+           C 230 560, 120 510, 70 400
+           C 20 290, 80 170, 180 110
+           C 220 86, 260 64, 300 60 Z"
+        stroke="currentColor" stroke-width="0.7" stroke-linecap="round" />
+</svg>

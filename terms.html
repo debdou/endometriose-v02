@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Take ownership of scroll restoration BEFORE any other script runs.
+       iOS Safari sometimes kills + reloads the foreground tab under memory
+       pressure; without this we'd land at top while waiting for main.js to
+       come back and restore the position. The same logic is also wired up
+       inside main.js (with a heartbeat that keeps the stored timestamp
+       fresh while reading) — this is the early-fire half. -->
+  <script>
+    (function(){
+      try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(_) {}
+      try {
+        var KEY = 'erm_scroll_v4';
+        var stored = null;
+        try { stored = sessionStorage.getItem(KEY); } catch(_) {}
+        if (!stored) { try { stored = localStorage.getItem(KEY); } catch(_) {} }
+        if (!stored) return;
+        var map = JSON.parse(stored);
+        if (!map || typeof map !== 'object') return;
+        var entry = map[location.pathname];
+        if (!entry || typeof entry.y !== 'number' || typeof entry.t !== 'number') return;
+        if (entry.y <= 0) return;
+        if (Date.now() - entry.t > 180000) return; // 3min recency window
+        if (location.hash) return; // anchor link wins
+        var restore = function(){ try { window.scrollTo(0, entry.y); } catch(_) {} };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', restore, { once: true });
+        } else {
+          restore();
+        }
+        // Also re-apply once layout is fully settled (fonts/images) — Safari
+        // can otherwise round the position to the new content layout.
+        window.addEventListener('load', restore, { once: true });
+      } catch(_) {}
+    })();
+  </script>
+
+  <!-- Auto-detect visitor language and redirect to /de/, /pt/, or /nl/ if matched.
+       Respects a previously stored preference (set by the language switcher) so a
+       manual choice always wins over the browser locale. Inline so it runs before
+       any rendering or analytics to avoid a flash of the wrong language. -->
+  <script>
+    (function () {
+      try {
+        var SUPPORTED = ['de', 'pt', 'nl'];
+        var path = window.location.pathname || '/';
+        if (/^\/(de|pt|nl)(\/|$)/.test(path)) return;
+
+        var pref = null;
+        try { pref = localStorage.getItem('preferredLang'); } catch (e) {}
+        if (pref === 'en') return;
+
+        var target = null;
+        if (pref && SUPPORTED.indexOf(pref) !== -1) {
+          target = pref;
+        } else if (!pref) {
+          var navLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+          var code = String(navLang).toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(code) !== -1) {
+            target = code;
+            try { localStorage.setItem('preferredLang', code); } catch (e) {}
+          } else {
+            try { localStorage.setItem('preferredLang', 'en'); } catch (e) {}
+          }
+        }
+
+        if (target) {
+          var cleanPath = path.replace(/\.html$/, '');
+          if (!cleanPath || cleanPath === '/') cleanPath = '/';
+          var dest = '/' + target + (cleanPath === '/' ? '/' : cleanPath) + window.location.search + window.location.hash;
+          window.location.replace(dest);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Analytics (gtag.js) with Consent Mode v2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try {
+        var raw = localStorage.getItem('erm_consent_v1');
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && p.ts && (Date.now() - p.ts) < 1000*60*60*24*180) stored = p.choice;
+        }
+      } catch(e) {}
+      var g = stored === 'granted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g,
+        functionality_storage: 'granted', security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-MD0L7ZNYD2');
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MD0L7ZNYD2"></script>
+  <script src="/js/consent.js?v=5" defer></script>
+  <title>Terms &amp; conditions · Endometriosis Reset Method</title>
+  <meta name="description" content="The terms under which Endometriosis Reset Method operates, written plainly, without legal theatre." />
+  <meta name="theme-color" content="#F4ECDD" />
+
+  <link rel="alternate" hreflang="en" href="https://endometriosisresetmethod.com/terms" />
+  <link rel="alternate" hreflang="de" href="https://endometriosisresetmethod.com/de/terms" />
+  <link rel="alternate" hreflang="pt" href="https://endometriosisresetmethod.com/pt/terms" />
+  <link rel="alternate" hreflang="nl" href="https://endometriosisresetmethod.com/nl/terms" />
+  <link rel="alternate" hreflang="x-default" href="https://endometriosisresetmethod.com/terms" />
+
+  <link rel="canonical" href="https://endometriosisresetmethod.com/terms" />
+
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/svg/favicon.svg" />
+  <link rel="mask-icon" href="/assets/svg/favicon.svg" color="#C18B72" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="dns-prefetch" href="https://app.cal.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://app.cal.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css?v=pkg19" />
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js" defer></script>
+  <script src="js/main.js?v=mob5" defer></script>
+  <meta property="og:title" content="Terms &amp; conditions · Endometriosis Reset Method" />
+  <meta property="og:description" content="The terms under which Endometriosis Reset Method operates, written plainly, without legal theatre." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://endometriosisresetmethod.com/terms" />
+  <meta property="og:image" content="https://endometriosisresetmethod.com/assets/img/og-card.png" />
+  <meta property="og:image:alt" content="Endometriosis Reset Method · logo." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Endometriosis Reset Method" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="pt_PT" />
+  <meta property="og:locale:alternate" content="nl_NL" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Terms &amp; conditions · Endometriosis Reset Method" />
+  <meta name="twitter:description" content="The terms under which Endometriosis Reset Method operates, written plainly, without legal theatre." />
+  <meta name="twitter:image" content="https://endometriosisresetmethod.com/assets/img/og-card.png" />
+  <meta name="twitter:image:alt" content="Endometriosis Reset Method · logo." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://endometriosisresetmethod.com/#website",
+        "url": "https://endometriosisresetmethod.com/",
+        "name": "Endometriosis Reset Method",
+        "publisher": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://endometriosisresetmethod.com/#organization",
+        "name": "Endometriosis Reset Method",
+        "alternateName": "Reset Method",
+        "url": "https://endometriosisresetmethod.com/",
+        "logo": "https://endometriosisresetmethod.com/assets/svg/favicon.svg",
+        "image": "https://endometriosisresetmethod.com/assets/img/og-card.png",
+        "description": "A 12-week, personalised recovery method for women living with endometriosis, built and taught one woman at a time by Débora Dourado in Amsterdam, Netherlands.",
+        "founder": {
+          "@id": "https://endometriosisresetmethod.com/#debora"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Amsterdam",
+          "addressRegion": "North Holland",
+          "addressCountry": "NL"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.3676,
+          "longitude": 4.9041
+        },
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "Germany"
+          },
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
+          },
+          {
+            "@type": "Country",
+            "name": "Spain"
+          },
+          {
+            "@type": "Country",
+            "name": "France"
+          },
+          {
+            "@type": "Country",
+            "name": "Belgium"
+          },
+          {
+            "@type": "Country",
+            "name": "Switzerland"
+          },
+          {
+            "@type": "Country",
+            "name": "Austria"
+          },
+          {
+            "@type": "Country",
+            "name": "Ireland"
+          }
+        ],
+        "knowsLanguage": [
+          "en",
+          "de",
+          "pt",
+          "nl"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "info@endometriosisresetmethod.com",
+          "telephone": "+31649305670",
+          "contactType": "customer service",
+          "availableLanguage": [
+            "English",
+            "German",
+            "Portuguese",
+            "Dutch"
+          ]
+        },
+        "knowsAbout": [
+          "Endometriosis",
+          "Endometriosis recovery",
+          "Anti-inflammatory nutrition",
+          "Nervous system regulation",
+          "Cycle-aware nutrition",
+          "Hormonal balance",
+          "Pelvic health",
+          "Chronic pain management",
+          "Women's health"
+        ],
+        "slogan": "A quiet reset for the body that has carried too much."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://endometriosisresetmethod.com/#debora",
+        "name": "Débora Dourado",
+        "givenName": "Débora",
+        "familyName": "Dourado",
+        "jobTitle": "Endometriosis Recovery Coach",
+        "description": "Founder of the Endometriosis Reset Method. Lived stage IV endometriosis and rebuilt her body through nutrition, PTSD psychotherapy, nervous-system regulation, movement and emotional work. Based in Amsterdam, Netherlands.",
+        "image": "https://endometriosisresetmethod.com/assets/img/og-card.png",
+        "url": "https://endometriosisresetmethod.com/",
+        "worksFor": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "founder": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Amsterdam",
+          "addressCountry": "NL"
+        },
+        "knowsLanguage": [
+          "en",
+          "de",
+          "pt",
+          "nl"
+        ],
+        "knowsAbout": [
+          "Endometriosis recovery",
+          "Anti-inflammatory nutrition",
+          "Nervous system regulation",
+          "Cycle-aware nutrition",
+          "Hormonal balance"
+        ],
+        "hasOccupation": {
+          "@type": "Occupation",
+          "name": "Endometriosis Recovery Coach",
+          "occupationLocation": {
+            "@type": "City",
+            "name": "Amsterdam"
+          }
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://endometriosisresetmethod.com/terms#webpage",
+        "url": "https://endometriosisresetmethod.com/terms",
+        "name": "Terms &amp; conditions · Endometriosis Reset Method",
+        "description": "The terms under which Endometriosis Reset Method operates, written plainly, without legal theatre.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://endometriosisresetmethod.com/#website"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://endometriosisresetmethod.com/assets/img/og-card.png"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://endometriosisresetmethod.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms & conditions",
+            "item": "https://endometriosisresetmethod.com/terms"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- NAV -->
+<header class="nav">
+  <a href="index.html" class="nav-brand" aria-label="Endometriosis Reset Method, home">
+    <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+      <path d="M32 12 C 18 22, 18 42, 32 52" />
+      <path d="M32 12 C 46 22, 46 42, 32 52" />
+      <circle cx="32" cy="32" r="1.8" fill="currentColor" stroke="none" />
+    </svg>
+    <span class="nav-brand-text">
+      Endometriosis Reset
+    </span>
+  </a>
+  <a href="booking.html#book-form" data-cta="book" class="nav-cta-mobile" aria-label="Book a discovery call">Book <span aria-hidden="true">→</span></a>
+  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+    <span class="nav-toggle__line"></span>
+    <span class="nav-toggle__line"></span>
+    <span class="nav-toggle__line"></span>
+  </button>
+  <nav id="nav-drawer">
+    <ul class="nav-links">
+      <li><a href="index.html#story" class="link-underline">Story</a></li>
+      <li><a href="index.html#method" class="link-underline">Method</a></li>
+      <li><a href="index.html#about" class="link-underline">About Débora</a></li>
+      <li><a href="booking.html#book-form" data-cta="book" class="link-underline">Book</a></li>
+      <li class="nav-cta"><a href="booking.html#book-form" data-cta="book" class="btn btn--primary" data-magnetic="0.18">Book a call <span class="btn-arrow">→</span></a></li>
+    </ul>
+  </nav>
+</header>
+<div class="nav-backdrop" aria-hidden="true"></div>
+
+<!-- HERO -->
+<section id="main" class="terms-hero" style="position: relative; overflow: hidden;">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>The fine print, written plainly</span>
+    <h1 data-split data-reveal="fade">Terms &amp; <em>conditions</em>.</h1>
+    <p class="lede" data-reveal style="--reveal-delay: 0.3s; max-width: 44rem;">
+      A short, honest agreement between you and me. I've kept the legal theatre to a minimum and written everything in language a tired woman at midnight can still understand.
+    </p>
+  </div>
+
+  <svg class="hero-bloom" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" aria-hidden="true">
+    <ellipse cx="100" cy="100" rx="18" ry="78"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(60 100 100)"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(120 100 100)"/>
+    <circle cx="100" cy="100" r="92"/>
+  </svg>
+</section>
+
+<!-- BODY -->
+<section class="terms-body section-pad-l">
+  <div class="wrap">
+    <div class="terms-grid">
+
+      <!-- Sticky TOC -->
+      <aside class="terms-toc">
+        <h5>Contents</h5>
+        <ol>
+          <li><a href="#about">About these terms</a></li>
+          <li><a href="#scope">What I do (and don't)</a></li>
+          <li><a href="#medical">Not medical advice</a></li>
+          <li><a href="#booking">Booking &amp; calls</a></li>
+          <li><a href="#program">The 12-week program</a></li>
+          <li><a href="#payments">Payments</a></li>
+          <li><a href="#refunds">Refunds</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#confidentiality">Confidentiality</a></li>
+          <li><a href="#ip">Intellectual property</a></li>
+          <li><a href="#liability">Limitation of liability</a></li>
+          <li><a href="#changes">Changes to these terms</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </aside>
+
+      <!-- Sections -->
+      <article class="terms-content">
+
+        <section id="about" class="terms-section">
+          <h2 data-num="01">About these terms</h2>
+          <p>This page sets out the agreement between you and <strong>Débora Dourado</strong> (operating as <strong>Endometriosis Reset Method</strong>, based in Amsterdam, Netherlands) when you visit this website, book a discovery call, or work with me through the 12-week program.</p>
+          <p>By using this site or booking a call, you confirm that you have read and accept what's written here. If anything below feels unclear, write to me. I'd rather over-explain than leave anything ambiguous.</p>
+        </section>
+
+        <section id="scope" class="terms-section">
+          <h2 data-num="02">What I do (and what I don't)</h2>
+          <p>I am a recovery coach. I work with women living with endometriosis to support nutrition, lifestyle, nervous-system regulation, and sustainable daily structure. I share what worked for me and what I've studied since.</p>
+          <p>I am <strong>not</strong> a medical doctor, gynaecologist, dietitian, clinical psychologist, or licensed therapist. I do not diagnose, treat, cure, or prevent any disease, and nothing I share is intended to replace medical care.</p>
+        </section>
+
+        <section id="medical" class="terms-section">
+          <h2 data-num="03">Not medical advice</h2>
+          <p>The content of this website, the discovery call, and the 12-week program is educational and supportive in nature. It is not medical advice and should not be relied on as such.</p>
+          <p>You agree to:</p>
+          <ul>
+            <li>Continue working with your medical team for diagnosis, treatment, and any pharmacological care.</li>
+            <li>Tell your doctor about meaningful changes in nutrition, supplementation, or lifestyle that you adopt during the program.</li>
+            <li>Stop any practice immediately and consult a medical professional if anything causes harm or distress.</li>
+          </ul>
+          <p>If you are pregnant, breastfeeding, undergoing fertility treatment, or recovering from surgery, please tell me on the discovery call so we can take that into account.</p>
+        </section>
+
+        <section id="booking" class="terms-section">
+          <h2 data-num="04">Booking &amp; calls</h2>
+          <p>The discovery call is free and lasts approximately fifteen minutes. It is intended to help us decide together whether the Reset Method is a good fit. There is no commitment.</p>
+          <p>If you cannot attend a scheduled call, please write to me at least 12 hours in advance so I can offer the slot to someone else. If a call is missed without notice more than once, I may decline to reschedule.</p>
+        </section>
+
+        <section id="program" class="terms-section">
+          <h2 data-num="05">The 12-week program</h2>
+          <p>The Reset Method is a personalised twelve-week program. It is structured around three pillars (nourish, regulate, return) and adapted in detail to your body, history, lifestyle, and capacity.</p>
+          <p>It typically includes:</p>
+          <ul>
+            <li>An intake intensive at the start of the work;</li>
+            <li>Weekly or bi-weekly video sessions with me;</li>
+            <li>Personalised nutritional and lifestyle guidance;</li>
+            <li>Asynchronous support between sessions, within reasonable hours;</li>
+            <li>A personal protocol you keep at the end of the twelve weeks.</li>
+          </ul>
+          <p>Specific deliverables, scheduling, and pricing are confirmed in your individual agreement before the program begins.</p>
+        </section>
+
+        <section id="payments" class="terms-section">
+          <h2 data-num="06">Payments</h2>
+          <p>Program fees are quoted in EUR and may be paid via secure online checkout (Stripe), bank transfer (including Wise), or other means agreed in advance.</p>
+          <p>Where payment plans are offered, the schedule is set out in your individual agreement. Late payments may pause the program until the account is brought current.</p>
+          <p>I do not store card details. Payments are processed by the relevant payment provider under their own terms and security standards.</p>
+        </section>
+
+        <section id="refunds" class="terms-section">
+          <h2 data-num="07">Refunds</h2>
+          <p>Because the program is highly personalised and time-blocked specifically for you, refunds for completed sessions are not generally offered.</p>
+          <p>Within the first <strong>14 days</strong> of beginning the program, if it becomes clear that the work isn't right for you, please write to me. I will review the situation in good faith and we will reach a fair outcome, typically a partial refund proportional to the work delivered.</p>
+          <p>If I am unable to continue the program for reasons on my side (illness, unforeseen leave), I will refund any unused portion in full.</p>
+        </section>
+
+        <section id="privacy" class="terms-section">
+          <h2 data-num="08">Privacy</h2>
+          <p>Information you submit through the booking form (name, email, country, what you choose to share about your history) is used only to schedule your call, to prepare for it, and to write back to you. It is stored privately and never sold or shared with third parties.</p>
+          <p>This site uses Google Analytics 4 to understand how visitors find their way here (page views, country, device, referring source). No advertising or remarketing tags run on the site, and no information is sold or shared with third parties for marketing purposes. Analytics cookies are only set after you accept them via the banner on your first visit; if you decline, only anonymous, aggregated signals are recorded. You can change your choice at any time by clearing this site's data in your browser.</p>
+          <p>You may at any time request that I delete the information you have shared by writing to <a href="mailto:info@endometriosisresetmethod.com" class="link-underline">info@endometriosisresetmethod.com</a>.</p>
+        </section>
+
+        <section id="confidentiality" class="terms-section">
+          <h2 data-num="09">Confidentiality</h2>
+          <p>Anything you share with me on a discovery call or during the program is confidential. I do not discuss client details with third parties and I do not publish quotes, stories, or images about a client without their explicit written permission.</p>
+          <p>Confidentiality may be set aside only if I believe in good faith that you are at imminent risk of serious harm, or where I am legally required to disclose information.</p>
+        </section>
+
+        <section id="ip" class="terms-section">
+          <h2 data-num="10">Intellectual property</h2>
+          <p>The Reset Method, the materials I share with you (workbooks, protocols, audio guides, written notes), and the content of this website are mine and are protected by copyright. They are licensed for your personal use only.</p>
+          <p>Please do not redistribute, resell, or reproduce them. If you'd like to share something with a friend, send her this site. I'd love to meet her.</p>
+        </section>
+
+        <section id="liability" class="terms-section">
+          <h2 data-num="11">Limitation of liability</h2>
+          <p>To the fullest extent permitted by law, I am not liable for any indirect, incidental, or consequential loss arising from your use of this website or the program. My total liability under any individual program agreement is limited to the amount you have paid me for that program.</p>
+          <p>Nothing in these terms limits any liability that cannot be limited under applicable law.</p>
+        </section>
+
+        <section id="changes" class="terms-section">
+          <h2 data-num="12">Changes to these terms</h2>
+          <p>I may update these terms from time to time. The date at the top of the page reflects the most recent revision. Substantive changes that affect existing clients will also be communicated by email.</p>
+        </section>
+
+        <section id="contact" class="terms-section">
+          <h2 data-num="13">Contact</h2>
+          <p>For anything at all (questions, concerns, requests to delete information, gentle pushback on something I've written above), please write to:</p>
+          <p>
+            <strong>Débora Dourado</strong><br/>
+            <a href="mailto:info@endometriosisresetmethod.com" class="link-underline">info@endometriosisresetmethod.com</a><br/>
+            WhatsApp · <a href="https://wa.me/31649305670" class="link-underline" target="_blank" rel="noopener">+31 6 49 30 56 70</a><br/>
+            Amsterdam, Netherlands
+          </p>
+          <p style="margin-top: 2rem; font-family: var(--font-display); font-style: italic; color: var(--cocoa);">Débora.</p>
+        </section>
+
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER (shared) -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-wordmark" data-reveal="fade">
+      Endometriosis <span class="serif-italic-clay">Reset</span> Method.
+    </div>
+
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="nav-brand" aria-label="Home">
+          <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M32 12 C 18 22, 18 42, 32 52" />
+            <path d="M32 12 C 46 22, 46 42, 32 52" />
+            <circle cx="32" cy="32" r="1.8" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="nav-brand-text">
+            Endometriosis Reset
+            <small>Method</small>
+          </span>
+        </a>
+        <p>A twelve-week recovery method for women living with endometriosis. Built in Amsterdam, taught one woman at a time.</p>
+      </div>
+
+      <div class="foot-col">
+        <h5>Site</h5>
+        <ul>
+          <li><a href="index.html" class="link-underline">Home</a></li>
+          <li><a href="index.html#story" class="link-underline">Story</a></li>
+          <li><a href="index.html#method" class="link-underline">Method</a></li>
+          <li><a href="index.html#about" class="link-underline">About</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h5>Begin</h5>
+        <ul>
+          <li><a href="booking.html#book-form" data-cta="book" class="link-underline">Book a call</a></li>
+          <li><a href="terms.html" class="link-underline">Terms &amp; conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h5>Reach me</h5>
+        <ul>
+          <li><a href="mailto:info@endometriosisresetmethod.com" class="link-underline">info@endometriosisresetmethod.com</a></li>
+          <li><a href="https://wa.me/31649305670" class="link-underline" target="_blank" rel="noopener">WhatsApp · +31 6 49 30 56 70</a></li>
+          <li><a href="https://endometriosisresetmethod.com" class="link-underline">endometriosisresetmethod.com</a></li>
+          <li><span style="color: var(--taupe);">Amsterdam · Netherlands</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Endometriosis Reset Method · Débora Dourado</span>
+      <span>This site is informational and is not medical advice.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

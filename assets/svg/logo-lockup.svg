@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" fill="none">
+  <!-- Mark on the left -->
+  <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none">
+    <path d="M44 22 C 26 36, 26 74, 44 88" />
+    <path d="M44 22 C 62 36, 62 74, 44 88" />
+    <circle cx="44" cy="55" r="1.8" fill="currentColor" stroke="none" />
+  </g>
+  <!-- Wordmark stacked -->
+  <g fill="currentColor" font-family="'Cormorant Garamond', 'EB Garamond', serif" font-style="italic" font-weight="300">
+    <text x="92" y="46" font-size="22" letter-spacing="0.04em">endometriosis</text>
+    <text x="92" y="70" font-size="22" letter-spacing="0.04em">reset</text>
+    <text x="92" y="94" font-size="22" letter-spacing="0.04em">method</text>
+  </g>
+</svg>

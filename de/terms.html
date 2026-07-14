@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Take ownership of scroll restoration BEFORE any other script runs.
+       iOS Safari sometimes kills + reloads the foreground tab under memory
+       pressure; without this we'd land at top while waiting for main.js to
+       come back and restore the position. The same logic is also wired up
+       inside main.js (with a heartbeat that keeps the stored timestamp
+       fresh while reading) — this is the early-fire half. -->
+  <script>
+    (function(){
+      try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(_) {}
+      try {
+        var KEY = 'erm_scroll_v4';
+        var stored = null;
+        try { stored = sessionStorage.getItem(KEY); } catch(_) {}
+        if (!stored) { try { stored = localStorage.getItem(KEY); } catch(_) {} }
+        if (!stored) return;
+        var map = JSON.parse(stored);
+        if (!map || typeof map !== 'object') return;
+        var entry = map[location.pathname];
+        if (!entry || typeof entry.y !== 'number' || typeof entry.t !== 'number') return;
+        if (entry.y <= 0) return;
+        if (Date.now() - entry.t > 180000) return; // 3min recency window
+        if (location.hash) return; // anchor link wins
+        var restore = function(){ try { window.scrollTo(0, entry.y); } catch(_) {} };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', restore, { once: true });
+        } else {
+          restore();
+        }
+        // Also re-apply once layout is fully settled (fonts/images) — Safari
+        // can otherwise round the position to the new content layout.
+        window.addEventListener('load', restore, { once: true });
+      } catch(_) {}
+    })();
+  </script>
+
+  <!-- Google Analytics (gtag.js) with Consent Mode v2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try {
+        var raw = localStorage.getItem('erm_consent_v1');
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && p.ts && (Date.now() - p.ts) < 1000*60*60*24*180) stored = p.choice;
+        }
+      } catch(e) {}
+      var g = stored === 'granted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g,
+        functionality_storage: 'granted', security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-MD0L7ZNYD2');
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MD0L7ZNYD2"></script>
+  <script src="/js/consent.js?v=5" defer></script>
+  <title>Allgemeine Geschäftsbedingungen · Endometriosis Reset Method</title>
+  <meta name="description" content="Die Bedingungen, unter denen die Endometriosis Reset Method arbeitet · klar geschrieben, ohne juristisches Theater." />
+  <meta name="theme-color" content="#F4ECDD" />
+
+  <link rel="alternate" hreflang="en" href="https://endometriosisresetmethod.com/terms" />
+  <link rel="alternate" hreflang="de" href="https://endometriosisresetmethod.com/de/terms" />
+  <link rel="alternate" hreflang="pt" href="https://endometriosisresetmethod.com/pt/terms" />
+  <link rel="alternate" hreflang="nl" href="https://endometriosisresetmethod.com/nl/terms" />
+  <link rel="alternate" hreflang="x-default" href="https://endometriosisresetmethod.com/terms" />
+
+  <link rel="canonical" href="https://endometriosisresetmethod.com/de/terms" />
+
+  <link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/svg/favicon.svg" />
+  <link rel="mask-icon" href="/assets/svg/favicon.svg" color="#C18B72" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="dns-prefetch" href="https://app.cal.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://app.cal.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/styles.css?v=pkg19" />
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js" defer></script>
+  <script src="/js/main.js?v=mob5" defer></script>
+  <meta property="og:title" content="Allgemeine Geschäftsbedingungen · Endometriosis Reset Method" />
+  <meta property="og:description" content="Die Bedingungen, unter denen die Endometriosis Reset Method arbeitet · klar geschrieben, ohne juristisches Theater." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://endometriosisresetmethod.com/de/terms" />
+  <meta property="og:image" content="https://endometriosisresetmethod.com/assets/img/og-card.png" />
+  <meta property="og:image:alt" content="Endometriosis Reset Method · Logo." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Endometriosis Reset Method" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_PT" />
+  <meta property="og:locale:alternate" content="nl_NL" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Allgemeine Geschäftsbedingungen · Endometriosis Reset Method" />
+  <meta name="twitter:description" content="Die Bedingungen, unter denen die Endometriosis Reset Method arbeitet · klar geschrieben, ohne juristisches Theater." />
+  <meta name="twitter:image" content="https://endometriosisresetmethod.com/assets/img/og-card.png" />
+  <meta name="twitter:image:alt" content="Endometriosis Reset Method · Logo." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://endometriosisresetmethod.com/#website",
+        "url": "https://endometriosisresetmethod.com/",
+        "name": "Endometriosis Reset Method",
+        "publisher": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "inLanguage": "de"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://endometriosisresetmethod.com/#organization",
+        "name": "Endometriosis Reset Method",
+        "alternateName": "Reset Method",
+        "url": "https://endometriosisresetmethod.com/",
+        "logo": "https://endometriosisresetmethod.com/assets/svg/favicon.svg",
+        "image": "https://endometriosisresetmethod.com/assets/img/og-card.png",
+        "description": "Eine zwölfwöchige, persönliche Recovery-Methode für Frauen, die mit Endometriose leben, entwickelt von Débora Dourado in Amsterdam, Niederlande.",
+        "founder": {
+          "@id": "https://endometriosisresetmethod.com/#debora"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Amsterdam",
+          "addressRegion": "North Holland",
+          "addressCountry": "NL"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.3676,
+          "longitude": 4.9041
+        },
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "Germany"
+          },
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
+          },
+          {
+            "@type": "Country",
+            "name": "Spain"
+          },
+          {
+            "@type": "Country",
+            "name": "France"
+          },
+          {
+            "@type": "Country",
+            "name": "Belgium"
+          },
+          {
+            "@type": "Country",
+            "name": "Switzerland"
+          },
+          {
+            "@type": "Country",
+            "name": "Austria"
+          },
+          {
+            "@type": "Country",
+            "name": "Ireland"
+          }
+        ],
+        "knowsLanguage": [
+          "en",
+          "de",
+          "pt",
+          "nl"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "info@endometriosisresetmethod.com",
+          "telephone": "+31649305670",
+          "contactType": "customer service",
+          "availableLanguage": [
+            "English",
+            "German",
+            "Portuguese",
+            "Dutch"
+          ]
+        },
+        "knowsAbout": [
+          "Endometriosis",
+          "Endometriosis recovery",
+          "Anti-inflammatory nutrition",
+          "Nervous system regulation",
+          "Cycle-aware nutrition",
+          "Hormonal balance",
+          "Pelvic health",
+          "Chronic pain management",
+          "Women's health"
+        ],
+        "slogan": "A quiet reset for the body that has carried too much."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://endometriosisresetmethod.com/#debora",
+        "name": "Débora Dourado",
+        "givenName": "Débora",
+        "familyName": "Dourado",
+        "jobTitle": "Endometriose-Recovery-Coachin",
+        "description": "Gründerin der Endometriosis Reset Method. Hat Endometriose im Stadium IV gelebt und ihren Körper wieder aufgebaut. Sitz in Amsterdam, Niederlande.",
+        "image": "https://endometriosisresetmethod.com/assets/img/og-card.png",
+        "url": "https://endometriosisresetmethod.com/",
+        "worksFor": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "founder": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Amsterdam",
+          "addressCountry": "NL"
+        },
+        "knowsLanguage": [
+          "en",
+          "de",
+          "pt",
+          "nl"
+        ],
+        "knowsAbout": [
+          "Endometriosis recovery",
+          "Anti-inflammatory nutrition",
+          "Nervous system regulation",
+          "Cycle-aware nutrition",
+          "Hormonal balance"
+        ],
+        "hasOccupation": {
+          "@type": "Occupation",
+          "name": "Endometriose-Recovery-Coachin",
+          "occupationLocation": {
+            "@type": "City",
+            "name": "Amsterdam"
+          }
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://endometriosisresetmethod.com/de/terms#webpage",
+        "url": "https://endometriosisresetmethod.com/de/terms",
+        "name": "Allgemeine Geschäftsbedingungen · Endometriosis Reset Method",
+        "description": "Die Bedingungen, unter denen die Endometriosis Reset Method arbeitet · klar geschrieben, ohne juristisches Theater.",
+        "inLanguage": "de",
+        "isPartOf": {
+          "@id": "https://endometriosisresetmethod.com/#website"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://endometriosisresetmethod.com/assets/img/og-card.png"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Startseite",
+            "item": "https://endometriosisresetmethod.com/de/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Allgemeine Geschäftsbedingungen",
+            "item": "https://endometriosisresetmethod.com/de/terms"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<!-- NAV -->
+<header class="nav">
+  <a href="/de/" class="nav-brand" aria-label="Endometriosis Reset Method, Startseite">
+    <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+      <path d="M32 12 C 18 22, 18 42, 32 52" />
+      <path d="M32 12 C 46 22, 46 42, 32 52" />
+      <circle cx="32" cy="32" r="1.8" fill="currentColor" stroke="none" />
+    </svg>
+    <span class="nav-brand-text">
+      Endometriosis Reset
+    </span>
+  </a>
+  <a href="/de/booking#book-form" data-cta="book" class="nav-cta-mobile" aria-label="Erstgespräch buchen">Buchen <span aria-hidden="true">→</span></a>
+  <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-drawer">
+    <span class="nav-toggle__line"></span>
+    <span class="nav-toggle__line"></span>
+    <span class="nav-toggle__line"></span>
+  </button>
+  <nav id="nav-drawer">
+    <ul class="nav-links">
+      <li><a href="/de/#story" class="link-underline">Geschichte</a></li>
+      <li><a href="/de/#method" class="link-underline">Methode</a></li>
+      <li><a href="/de/#about" class="link-underline">Über Débora</a></li>
+      <li><a href="/de/booking#book-form" data-cta="book" class="link-underline">Buchen</a></li>
+      <li class="nav-cta"><a href="/de/booking#book-form" data-cta="book" class="btn btn--primary" data-magnetic="0.18">Gespräch buchen <span class="btn-arrow">→</span></a></li>
+    </ul>
+  </nav>
+</header>
+<div class="nav-backdrop" aria-hidden="true"></div>
+
+<!-- HERO -->
+<section id="main" class="terms-hero" style="position: relative; overflow: hidden;">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Das Kleingedruckte · klar geschrieben</span>
+    <h1 data-split data-reveal="fade">Allgemeine <em>Geschäftsbedingungen</em>.</h1>
+    <p class="lede" data-reveal style="--reveal-delay: 0.3s; max-width: 44rem;">
+      Eine kurze, ehrliche Vereinbarung zwischen dir und mir. Ich habe das juristische Theater auf ein Minimum reduziert und alles in einer Sprache geschrieben, die eine müde Frau um Mitternacht noch verstehen kann.
+    </p>
+  </div>
+
+  <svg class="hero-bloom" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" aria-hidden="true">
+    <ellipse cx="100" cy="100" rx="18" ry="78"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(60 100 100)"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(120 100 100)"/>
+    <circle cx="100" cy="100" r="92"/>
+  </svg>
+</section>
+
+<!-- BODY -->
+<section class="terms-body section-pad-l">
+  <div class="wrap">
+    <div class="terms-grid">
+
+      <!-- Sticky TOC -->
+      <aside class="terms-toc">
+        <h5>Inhalt</h5>
+        <ol>
+          <li><a href="#about">Über diese Bedingungen</a></li>
+          <li><a href="#scope">Was ich tue (und was nicht)</a></li>
+          <li><a href="#medical">Keine medizinische Beratung</a></li>
+          <li><a href="#booking">Buchung &amp; Gespräche</a></li>
+          <li><a href="#program">Das 12-Wochen-Programm</a></li>
+          <li><a href="#payments">Zahlungen</a></li>
+          <li><a href="#refunds">Erstattungen</a></li>
+          <li><a href="#privacy">Datenschutz</a></li>
+          <li><a href="#confidentiality">Vertraulichkeit</a></li>
+          <li><a href="#ip">Geistiges Eigentum</a></li>
+          <li><a href="#liability">Haftungsbeschränkung</a></li>
+          <li><a href="#changes">Änderungen dieser Bedingungen</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+        </ol>
+      </aside>
+
+      <!-- Sections -->
+      <article class="terms-content">
+
+        <section id="about" class="terms-section">
+          <h2 data-num="01">Über diese Bedingungen</h2>
+          <p>Diese Seite regelt die Vereinbarung zwischen dir und <strong>Débora Dourado</strong> (tätig als <strong>Endometriosis Reset Method</strong>, mit Sitz in Amsterdam, Niederlande), wenn du diese Website besuchst, ein Erstgespräch buchst oder mit mir im Rahmen des 12-Wochen-Programms arbeitest.</p>
+          <p>Indem du diese Seite nutzt oder ein Gespräch buchst, bestätigst du, dass du gelesen und akzeptiert hast, was hier steht. Wenn etwas davon unklar bleibt, schreib mir. Ich erkläre lieber zu viel als zu wenig.</p>
+        </section>
+
+        <section id="scope" class="terms-section">
+          <h2 data-num="02">Was ich tue (und was nicht)</h2>
+          <p>Ich bin eine Recovery-Coachin. Ich arbeite mit Frauen, die mit Endometriose leben, und unterstütze sie bei Ernährung, Lebensstil, Regulierung des Nervensystems und einer tragfähigen Tagesstruktur. Ich teile, was bei mir funktioniert hat und was ich seither studiert habe.</p>
+          <p>Ich bin <strong>keine</strong> Ärztin, Gynäkologin, Ernährungswissenschaftlerin, klinische Psychologin oder zugelassene Therapeutin. Ich diagnostiziere, behandle, heile oder verhindere keine Krankheit, und nichts, was ich teile, ist dazu gedacht, medizinische Versorgung zu ersetzen.</p>
+        </section>
+
+        <section id="medical" class="terms-section">
+          <h2 data-num="03">Keine medizinische Beratung</h2>
+          <p>Der Inhalt dieser Website, des Erstgesprächs und des 12-Wochen-Programms ist seinem Wesen nach bildend und unterstützend. Er ist keine medizinische Beratung und sollte nicht als solche verstanden werden.</p>
+          <p>Du erklärst dich einverstanden:</p>
+          <ul>
+            <li>weiterhin mit deinem medizinischen Team für Diagnose, Behandlung und jegliche pharmakologische Versorgung zusammenzuarbeiten;</li>
+            <li>deinem Arzt von bedeutsamen Änderungen in Ernährung, Nahrungsergänzung oder Lebensstil zu erzählen, die du während des Programms übernimmst;</li>
+            <li>jede Praxis sofort zu beenden und medizinischen Rat einzuholen, wenn etwas Schaden oder Belastung verursacht.</li>
+          </ul>
+          <p>Wenn du schwanger bist, stillst, eine Kinderwunschbehandlung machst oder dich von einer Operation erholst, sag es mir bitte im Erstgespräch, damit wir das berücksichtigen können.</p>
+        </section>
+
+        <section id="booking" class="terms-section">
+          <h2 data-num="04">Buchung &amp; Gespräche</h2>
+          <p>Das Erstgespräch ist kostenlos und dauert ungefähr fünfzehn Minuten. Es soll uns helfen, gemeinsam zu entscheiden, ob die Reset Method zu dir passt. Es besteht keine weitere Verpflichtung.</p>
+          <p>Wenn du einen geplanten Termin nicht wahrnehmen kannst, schreib mir bitte mindestens 12 Stunden im Voraus, damit ich den Platz jemand anderem anbieten kann. Wenn ein Gespräch mehr als einmal ohne Nachricht versäumt wird, behalte ich mir vor, die Terminverlegung abzulehnen.</p>
+        </section>
+
+        <section id="program" class="terms-section">
+          <h2 data-num="05">Das 12-Wochen-Programm</h2>
+          <p>Die Reset Method ist ein persönliches zwölfwöchiges Programm. Es ist um drei Säulen herum aufgebaut (nähren, regulieren, zurückkehren) und im Detail an deinen Körper, deine Geschichte, deinen Lebensstil und deine Kapazität angepasst.</p>
+          <p>Es umfasst in der Regel:</p>
+          <ul>
+            <li>ein intensives Erstgespräch zu Beginn der Arbeit;</li>
+            <li>wöchentliche oder vierzehntägige Videositzungen mit mir;</li>
+            <li>persönliche Ernährungs- und Lebensstilberatung;</li>
+            <li>asynchrone Unterstützung zwischen den Sitzungen, innerhalb angemessener Zeiten;</li>
+            <li>ein persönliches Protokoll, das du am Ende der zwölf Wochen behältst.</li>
+          </ul>
+          <p>Konkrete Inhalte, Terminplanung und Preise werden in deiner individuellen Vereinbarung vor Programmstart bestätigt.</p>
+        </section>
+
+        <section id="payments" class="terms-section">
+          <h2 data-num="06">Zahlungen</h2>
+          <p>Programmgebühren werden in EUR ausgewiesen und können über sicheren Online-Checkout (Stripe), Banküberweisung (einschließlich Wise) oder andere im Voraus vereinbarte Wege bezahlt werden.</p>
+          <p>Wo Ratenzahlungen angeboten werden, ist der Zeitplan in deiner individuellen Vereinbarung festgelegt. Zahlungsverzug kann das Programm pausieren, bis das Konto wieder ausgeglichen ist.</p>
+          <p>Ich speichere keine Kartendaten. Zahlungen werden vom jeweiligen Zahlungsanbieter unter dessen eigenen Bedingungen und Sicherheitsstandards verarbeitet.</p>
+        </section>
+
+        <section id="refunds" class="terms-section">
+          <h2 data-num="07">Erstattungen</h2>
+          <p>Da das Programm hochgradig personalisiert ist und Zeit speziell für dich reserviert wird, werden Erstattungen für bereits durchgeführte Sitzungen in der Regel nicht angeboten.</p>
+          <p>Wenn sich innerhalb der ersten <strong>14 Tage</strong> nach Programmbeginn zeigt, dass die Arbeit nicht das Richtige für dich ist, schreib mir bitte. Ich werde die Situation in gutem Glauben prüfen, und wir werden zu einem fairen Ergebnis kommen, in der Regel zu einer anteiligen Erstattung, die der bereits geleisteten Arbeit entspricht.</p>
+          <p>Wenn ich aus Gründen auf meiner Seite das Programm nicht fortsetzen kann (Krankheit, unvorhergesehene Auszeit), erstatte ich jeden noch nicht genutzten Anteil vollständig.</p>
+        </section>
+
+        <section id="privacy" class="terms-section">
+          <h2 data-num="08">Datenschutz</h2>
+          <p>Informationen, die du über das Buchungsformular übermittelst (Name, E-Mail-Adresse, Land, das, was du über deine Geschichte teilen möchtest), werden nur verwendet, um dein Gespräch zu planen, mich darauf vorzubereiten und dir zu antworten. Sie werden privat gespeichert und niemals verkauft oder an Dritte weitergegeben.</p>
+          <p>Diese Seite verwendet Google Analytics 4, um zu verstehen, wie Besucherinnen hierher finden (Seitenaufrufe, Land, Gerät, Verweisquelle). Es laufen keine Werbe- oder Remarketing-Tags auf der Seite, und keine Informationen werden für Marketingzwecke verkauft oder mit Dritten geteilt. Analyse-Cookies werden nur gesetzt, wenn du sie beim ersten Besuch über das Banner akzeptierst; wenn du ablehnst, werden nur anonyme, aggregierte Signale erfasst. Du kannst deine Entscheidung jederzeit ändern, indem du die Daten dieser Seite in deinem Browser löschst.</p>
+          <p>Du kannst jederzeit verlangen, dass ich die Informationen, die du geteilt hast, lösche, indem du an <a href="mailto:info@endometriosisresetmethod.com" class="link-underline">info@endometriosisresetmethod.com</a> schreibst.</p>
+        </section>
+
+        <section id="confidentiality" class="terms-section">
+          <h2 data-num="09">Vertraulichkeit</h2>
+          <p>Alles, was du mir in einem Erstgespräch oder während des Programms anvertraust, ist vertraulich. Ich bespreche keine Klientinnen-Details mit Dritten, und ich veröffentliche keine Zitate, Geschichten oder Bilder einer Klientin ohne deren ausdrückliche schriftliche Zustimmung.</p>
+          <p>Vertraulichkeit kann nur dann aufgehoben werden, wenn ich nach Treu und Glauben davon ausgehe, dass du in unmittelbarer Gefahr eines schweren Schadens bist, oder wenn ich gesetzlich zur Offenlegung verpflichtet bin.</p>
+        </section>
+
+        <section id="ip" class="terms-section">
+          <h2 data-num="10">Geistiges Eigentum</h2>
+          <p>Die Reset Method, die Materialien, die ich mit dir teile (Arbeitsbücher, Protokolle, Audioanleitungen, schriftliche Notizen), und der Inhalt dieser Website gehören mir und sind urheberrechtlich geschützt. Sie sind ausschließlich für deinen persönlichen Gebrauch lizenziert.</p>
+          <p>Bitte verteile, verkaufe oder vervielfältige sie nicht weiter. Wenn du etwas mit einer Freundin teilen möchtest, schick ihr diese Seite. Ich würde sie gern kennenlernen.</p>
+        </section>
+
+        <section id="liability" class="terms-section">
+          <h2 data-num="11">Haftungsbeschränkung</h2>
+          <p>Soweit gesetzlich zulässig, hafte ich nicht für indirekte, mittelbare oder Folgeschäden, die aus deiner Nutzung dieser Website oder des Programms entstehen. Meine Gesamthaftung aus einer individuellen Programmvereinbarung ist auf den Betrag begrenzt, den du mir für dieses Programm bezahlt hast.</p>
+          <p>Nichts in diesen Bedingungen begrenzt eine Haftung, die nach geltendem Recht nicht beschränkt werden darf.</p>
+        </section>
+
+        <section id="changes" class="terms-section">
+          <h2 data-num="12">Änderungen dieser Bedingungen</h2>
+          <p>Ich kann diese Bedingungen von Zeit zu Zeit aktualisieren. Das Datum oben auf der Seite zeigt die jeweils aktuellste Fassung. Wesentliche Änderungen, die bestehende Klientinnen betreffen, werden zusätzlich per E-Mail mitgeteilt.</p>
+        </section>
+
+        <section id="contact" class="terms-section">
+          <h2 data-num="13">Kontakt</h2>
+          <p>Für alles (Fragen, Bedenken, Anfragen zur Löschung von Daten, sanften Widerspruch gegen etwas, das ich oben geschrieben habe), schreib bitte an:</p>
+          <p>
+            <strong>Débora Dourado</strong><br/>
+            <a href="mailto:info@endometriosisresetmethod.com" class="link-underline">info@endometriosisresetmethod.com</a><br/>
+            WhatsApp · <a href="https://wa.me/31649305670" class="link-underline" target="_blank" rel="noopener">+31 6 49 30 56 70</a><br/>
+            Amsterdam, Niederlande
+          </p>
+          <p style="margin-top: 2rem; font-family: var(--font-display); font-style: italic; color: var(--cocoa);">Débora.</p>
+        </section>
+
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-wordmark" data-reveal="fade">
+      Endometriosis <span class="serif-italic-clay">Reset</span> Method.
+    </div>
+
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/de/" class="nav-brand" aria-label="Startseite">
+          <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M32 12 C 18 22, 18 42, 32 52" />
+            <path d="M32 12 C 46 22, 46 42, 32 52" />
+            <circle cx="32" cy="32" r="1.8" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="nav-brand-text">
+            Endometriosis Reset
+            <small>Method</small>
+          </span>
+        </a>
+        <p>Eine zwölfwöchige Recovery-Methode für Frauen, die mit Endometriose leben. In Amsterdam entwickelt, eine Frau nach der anderen begleitet.</p>
+      </div>
+
+      <div class="foot-col">
+        <h5>Seite</h5>
+        <ul>
+          <li><a href="/de/" class="link-underline">Startseite</a></li>
+          <li><a href="/de/#story" class="link-underline">Geschichte</a></li>
+          <li><a href="/de/#method" class="link-underline">Methode</a></li>
+          <li><a href="/de/#about" class="link-underline">Über</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h5>Beginnen</h5>
+        <ul>
+          <li><a href="/de/booking#book-form" data-cta="book" class="link-underline">Gespräch buchen</a></li>
+          <li><a href="/de/terms" class="link-underline">AGB</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h5>Erreiche mich</h5>
+        <ul>
+          <li><a href="mailto:info@endometriosisresetmethod.com" class="link-underline">info@endometriosisresetmethod.com</a></li>
+          <li><a href="https://wa.me/31649305670" class="link-underline" target="_blank" rel="noopener">WhatsApp · +31 6 49 30 56 70</a></li>
+          <li><a href="https://endometriosisresetmethod.com" class="link-underline">endometriosisresetmethod.com</a></li>
+          <li><span style="color: var(--taupe);">Amsterdam · Niederlande</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Endometriosis Reset Method · Débora Dourado</span>
+      <span>Diese Website dient nur zur Information und ersetzt keine medizinische Beratung.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

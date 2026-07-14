@@ -1,0 +1,22 @@
+{
+  "name": "Endometriosis Reset Method",
+  "short_name": "Reset Method",
+  "description": "A 12-week, personalised recovery method for women living with endometriosis. Built by someone who lived it.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4ECDD",
+  "theme_color": "#F4ECDD",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["health", "wellness", "lifestyle"],
+  "icons": [
+    {
+      "src": "/assets/svg/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

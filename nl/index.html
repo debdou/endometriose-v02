@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Take ownership of scroll restoration BEFORE any other script runs.
+       iOS Safari sometimes kills + reloads the foreground tab under memory
+       pressure; without this we'd land at top while waiting for main.js to
+       come back and restore the position. The same logic is also wired up
+       inside main.js (with a heartbeat that keeps the stored timestamp
+       fresh while reading) — this is the early-fire half. -->
+  <script>
+    (function(){
+      try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(_) {}
+      try {
+        var KEY = 'erm_scroll_v4';
+        var stored = null;
+        try { stored = sessionStorage.getItem(KEY); } catch(_) {}
+        if (!stored) { try { stored = localStorage.getItem(KEY); } catch(_) {} }
+        if (!stored) return;
+        var map = JSON.parse(stored);
+        if (!map || typeof map !== 'object') return;
+        var entry = map[location.pathname];
+        if (!entry || typeof entry.y !== 'number' || typeof entry.t !== 'number') return;
+        if (entry.y <= 0) return;
+        if (Date.now() - entry.t > 180000) return; // 3min recency window
+        if (location.hash) return; // anchor link wins
+        var restore = function(){ try { window.scrollTo(0, entry.y); } catch(_) {} };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', restore, { once: true });
+        } else {
+          restore();
+        }
+        // Also re-apply once layout is fully settled (fonts/images) — Safari
+        // can otherwise round the position to the new content layout.
+        window.addEventListener('load', restore, { once: true });
+      } catch(_) {}
+    })();
+  </script>
+
+  <!-- Google Analytics (gtag.js) with Consent Mode v2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var stored = null;
+      try {
+        var raw = localStorage.getItem('erm_consent_v1');
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && p.ts && (Date.now() - p.ts) < 1000*60*60*24*180) stored = p.choice;
+        }
+      } catch(e) {}
+      var g = stored === 'granted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g,
+        functionality_storage: 'granted', security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-MD0L7ZNYD2');
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MD0L7ZNYD2"></script>
+  <script src="/js/consent.js?v=5" defer></script>
+  <title>Endometriosis Reset Method · Een stille terugkeer naar je lichaam</title>
+  <meta name="description" content="Een persoonlijke herstelmethode van twaalf weken voor vrouwen die met endometriose leven. Gebouwd door iemand die het zelf doorleefde. Begin met een kennismakingsgesprek." />
+  <meta name="theme-color" content="#F4ECDD" />
+  <meta name="geo.region" content="NL-NH" />
+  <meta name="geo.placename" content="Amsterdam, Nederland" />
+  <meta name="geo.position" content="52.3676;4.9041" />
+  <meta name="ICBM" content="52.3676, 4.9041" />
+
+  <link rel="alternate" hreflang="en" href="https://endometriosisresetmethod.com/" />
+  <link rel="alternate" hreflang="de" href="https://endometriosisresetmethod.com/de/" />
+  <link rel="alternate" hreflang="pt" href="https://endometriosisresetmethod.com/pt/" />
+  <link rel="alternate" hreflang="nl" href="https://endometriosisresetmethod.com/nl/" />
+  <link rel="alternate" hreflang="x-default" href="https://endometriosisresetmethod.com/" />
+
+  <link rel="canonical" href="https://endometriosisresetmethod.com/nl/" />
+
+  <link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/svg/favicon.svg" />
+  <link rel="mask-icon" href="/assets/svg/favicon.svg" color="#C18B72" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="dns-prefetch" href="https://app.cal.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://app.cal.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/styles.css?v=pkg19" />
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js" defer></script>
+  <script src="/js/main.js?v=mob5" defer></script>
+  <script src="/js/sessions-embed.js?v=pkg11" defer></script>
+
+  <meta property="og:title" content="Endometriosis Reset Method" />
+  <meta property="og:description" content="Een persoonlijke herstelmethode van twaalf weken voor vrouwen die met endometriose leven." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://endometriosisresetmethod.com/nl/" />
+  <meta property="og:image" content="https://endometriosisresetmethod.com/assets/img/og-card.png" />
+  <meta property="og:image:alt" content="Endometriosis Reset Method · logo." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Endometriosis Reset Method" />
+  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="pt_PT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Endometriosis Reset Method · Een stille terugkeer naar je lichaam" />
+  <meta name="twitter:description" content="Een persoonlijke herstelmethode van twaalf weken voor vrouwen die met endometriose leven. Gebouwd door iemand die het zelf doorleefde. Begin met een kennismakingsgesprek." />
+  <meta name="twitter:image" content="https://endometriosisresetmethod.com/assets/img/og-card.png" />
+  <meta name="twitter:image:alt" content="Endometriosis Reset Method · logo." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://endometriosisresetmethod.com/#website",
+        "url": "https://endometriosisresetmethod.com/",
+        "name": "Endometriosis Reset Method",
+        "publisher": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "inLanguage": "nl"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://endometriosisresetmethod.com/#organization",
+        "name": "Endometriosis Reset Method",
+        "alternateName": "Reset Method",
+        "url": "https://endometriosisresetmethod.com/",
+        "logo": "https://endometriosisresetmethod.com/assets/svg/favicon.svg",
+        "image": "https://endometriosisresetmethod.com/assets/img/og-card.png",
+        "description": "Een persoonlijke herstelmethode van twaalf weken voor vrouwen die met endometriose leven, gebouwd door Débora Dourado in Amsterdam, Nederland.",
+        "founder": {
+          "@id": "https://endometriosisresetmethod.com/#debora"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Amsterdam",
+          "addressRegion": "North Holland",
+          "addressCountry": "NL"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.3676,
+          "longitude": 4.9041
+        },
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "Germany"
+          },
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
+          },
+          {
+            "@type": "Country",
+            "name": "Spain"
+          },
+          {
+            "@type": "Country",
+            "name": "France"
+          },
+          {
+            "@type": "Country",
+            "name": "Belgium"
+          },
+          {
+            "@type": "Country",
+            "name": "Switzerland"
+          },
+          {
+            "@type": "Country",
+            "name": "Austria"
+          },
+          {
+            "@type": "Country",
+            "name": "Ireland"
+          }
+        ],
+        "knowsLanguage": [
+          "en",
+          "de",
+          "pt",
+          "nl"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "info@endometriosisresetmethod.com",
+          "telephone": "+31649305670",
+          "contactType": "customer service",
+          "availableLanguage": [
+            "English",
+            "German",
+            "Portuguese",
+            "Dutch"
+          ]
+        },
+        "knowsAbout": [
+          "Endometriosis",
+          "Endometriosis recovery",
+          "Anti-inflammatory nutrition",
+          "Nervous system regulation",
+          "Cycle-aware nutrition",
+          "Hormonal balance",
+          "Pelvic health",
+          "Chronic pain management",
+          "Women's health"
+        ],
+        "slogan": "A quiet reset for the body that has carried too much."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://endometriosisresetmethod.com/#debora",
+        "name": "Débora Dourado",
+        "givenName": "Débora",
+        "familyName": "Dourado",
+        "jobTitle": "Endometriose-herstelcoach",
+        "description": "Oprichtster van de Endometriosis Reset Method. Psychologe en gecertificeerde coach in integratieve voeding, hormonale gezondheid, chronische pijn en trauma, met een Certificaat onderwijsbevoegdheid. Geboren met de genetische aanleg voor endometriose, symptomen vanaf haar zevende, pas op haar 31e gediagnosticeerd in stadium IV, aan het eind bedlegerig en zeven specialisten geraadpleegd voordat ze er een vond die kon opereren en wist hoe hij haar moest behandelen. Bouwde haar lichaam opnieuw op via voeding, PTSS-psychotherapie, zenuwstelselregulatie, beweging en emotioneel werk en is vandaag volledig hersteld. Gevestigd in Amsterdam, Nederland.",
+        "image": "https://endometriosisresetmethod.com/assets/img/og-card.png",
+        "url": "https://endometriosisresetmethod.com/",
+        "worksFor": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "founder": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Amsterdam",
+          "addressCountry": "NL"
+        },
+        "knowsLanguage": [
+          "en",
+          "de",
+          "pt",
+          "nl"
+        ],
+        "knowsAbout": [
+          "Endometriosis recovery",
+          "Anti-inflammatory nutrition",
+          "Nervous system regulation",
+          "Cycle-aware nutrition",
+          "Hormonal balance"
+        ],
+        "hasOccupation": {
+          "@type": "Occupation",
+          "name": "Endometriose-herstelcoach",
+          "occupationLocation": {
+            "@type": "City",
+            "name": "Amsterdam"
+          }
+        },
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "degree",
+            "name": "Psychology",
+            "educationalLevel": "University degree"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certification",
+            "name": "Health and Integrative Nutrition Coach"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certification",
+            "name": "Hormooncoach"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certification",
+            "name": "Coach chronische pijn"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certification",
+            "name": "Trauma-geïnformeerde coach"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certification",
+            "name": "Certificaat onderwijsbevoegdheid"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://endometriosisresetmethod.com/nl/#webpage",
+        "url": "https://endometriosisresetmethod.com/nl/",
+        "name": "Endometriosis Reset Method · Een stille terugkeer naar je lichaam",
+        "description": "Een persoonlijke herstelmethode van twaalf weken voor vrouwen die met endometriose leven. Gebouwd door iemand die het zelf doorleefde. Begin met een kennismakingsgesprek.",
+        "inLanguage": "nl",
+        "isPartOf": {
+          "@id": "https://endometriosisresetmethod.com/#website"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://endometriosisresetmethod.com/assets/img/og-card.png"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://endometriosisresetmethod.com/#reset-method",
+        "name": "12-Weken-Endometriose-Resetprogramma",
+        "description": "Een persoonlijk twaalfweken-herstelprogramma voor vrouwen die met endometriose leven. Opgebouwd rond drie pijlers: Voeden, Reguleren, Terugkeren. Begint met een openingssessie van 60 minuten waarin Débora het specifieke patroon van elke vrouw in kaart brengt.",
+        "provider": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "serviceType": "Health and wellness coaching",
+        "category": "Endometriosis recovery coaching",
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Worldwide"
+          }
+        ],
+        "audience": {
+          "@type": "PeopleAudience",
+          "audienceType": "Women living with endometriosis",
+          "suggestedGender": "female"
+        },
+        "offers": {
+          "@type": "Offer",
+          "name": "Reset Method van 12 weken · 20% korting",
+          "description": "Volledig, persoonlijk hersteltraject van 12 weken voor endometriose. Momenteel met 20% korting op de adviesprijs (€1.800 → €1.440).",
+          "price": "1440.00",
+          "priceCurrency": "EUR",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "1440.00",
+            "priceCurrency": "EUR",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 12,
+              "unitText": "weeks"
+            }
+          },
+          "availability": "https://schema.org/LimitedAvailability",
+          "url": "https://cal.com/debora-dourado/reset-method-kickoff",
+          "category": "Sale"
+        },
+        "url": "https://endometriosisresetmethod.com/nl/#sessions",
+        "inLanguage": "nl"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://endometriosisresetmethod.com/#psychology-session",
+        "name": "Vrouwengezondheidspsychologie-sessie",
+        "description": "Een traumagevoelige psychologische sessie van 60 minuten, gegeven door Débora Dourado als psychologe. Focus: trauma, emotieregulatie en mentale gezondheid voor vrouwen die met chronische ziekte leven.",
+        "provider": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "serviceType": "Psychology",
+        "category": "Women's health psychology",
+        "audience": {
+          "@type": "PeopleAudience",
+          "audienceType": "Women",
+          "suggestedGender": "female"
+        },
+        "offers": {
+          "@type": "Offer",
+          "name": "Vrouwengezondheidspsychologie-sessie · 60 minuten",
+          "price": "140.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://cal.com/debora-dourado/womens-health-psychology"
+        },
+        "url": "https://endometriosisresetmethod.com/nl/#sessions",
+        "inLanguage": "nl"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://endometriosisresetmethod.com/#integrative-session",
+        "name": "Individuele Integratieve Sessie",
+        "description": "Een integratieve coachingsessie van 90 minuten, gegeven door Débora Dourado. Focus: pijneducatie, zenuwstelselregulatie, hormonale gezondheid en leefstijlarchitectuur.",
+        "provider": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "serviceType": "Integrative health coaching",
+        "category": "Integrative health and nutrition coaching",
+        "audience": {
+          "@type": "PeopleAudience",
+          "audienceType": "Women living with chronic pain or endometriosis",
+          "suggestedGender": "female"
+        },
+        "offers": {
+          "@type": "Offer",
+          "name": "Individuele Integratieve Sessie · 90 minuten",
+          "price": "170.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://cal.com/debora-dourado/integrative-session"
+        },
+        "url": "https://endometriosisresetmethod.com/nl/#sessions",
+        "inLanguage": "nl"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://endometriosisresetmethod.com/#discovery-call",
+        "name": "Gratis kennismakingsgesprek",
+        "description": "Een gratis kennismakingsgesprek van 15 minuten om te zien of de Reset Method bij jou past. Geen druk, geen script. Alleen een rustig gesprek met Débora.",
+        "provider": {
+          "@id": "https://endometriosisresetmethod.com/#organization"
+        },
+        "serviceType": "Health and wellness consultation",
+        "offers": {
+          "@type": "Offer",
+          "name": "Gratis kennismakingsgesprek van 15 minuten",
+          "price": "0.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://endometriosisresetmethod.com/nl/booking"
+        },
+        "url": "https://endometriosisresetmethod.com/nl/booking",
+        "inLanguage": "nl"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Naar de inhoud</a>
+<!-- NAV -->
+<header class="nav">
+  <a href="/nl/" class="nav-brand" aria-label="Endometriosis Reset Method, hoofdpagina">
+    <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+      <path d="M32 12 C 18 22, 18 42, 32 52" />
+      <path d="M32 12 C 46 22, 46 42, 32 52" />
+      <circle cx="32" cy="32" r="1.8" fill="currentColor" stroke="none" />
+    </svg>
+    <span class="nav-brand-text">
+      Endometriosis Reset
+    </span>
+  </a>
+  <a href="/nl/booking#book-form" data-cta="book" class="nav-cta-mobile" aria-label="Kennismaking boeken">Boeken <span aria-hidden="true">→</span></a>
+  <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false" aria-controls="nav-drawer">
+    <span class="nav-toggle__line"></span>
+    <span class="nav-toggle__line"></span>
+    <span class="nav-toggle__line"></span>
+  </button>
+  <nav id="nav-drawer">
+    <ul class="nav-links">
+      <li><a href="#story" class="link-underline">Verhaal</a></li>
+      <li><a href="#practice" class="link-underline">Praktijk</a></li>
+      <li><a href="#method" class="link-underline">Methode</a></li>
+      <li><a href="#experience" class="link-underline">Verloop</a></li>
+      <li><a href="#about" class="link-underline">Over Débora</a></li>
+      <li><a href="#sessions" class="link-underline">Sessies</a></li>
+      <li><a href="/nl/terms" class="link-underline">Voorwaarden</a></li>
+      <li class="nav-cta"><a href="/nl/booking#book-form" data-cta="book" class="btn btn--primary" data-magnetic="0.18">Gesprek boeken <span class="btn-arrow">→</span></a></li>
+    </ul>
+  </nav>
+</header>
+<div class="nav-backdrop" aria-hidden="true"></div>
+
+<!-- HERO -->
+<section id="main" class="hero">
+  <canvas class="amb-canvas" aria-hidden="true"></canvas>
+
+  <div class="hero-drifts" aria-hidden="true">
+    <span class="drift">rust</span>
+    <span class="drift">terugkeer</span>
+    <span class="drift">traagheid</span>
+    <span class="drift">twaalf</span>
+    <span class="drift">genoeg</span>
+    <span class="drift">adem</span>
+  </div>
+
+  <div class="wrap">
+    <span class="eyebrow hero-eyebrow" data-reveal="rise-soft">Endometriose-herstel · persoonlijk</span>
+
+    <h1 class="hero-title" data-split data-reveal="fade">
+      Een stille <em>herstart</em> voor het lichaam dat te veel heeft gedragen.
+    </h1>
+
+    <p class="hero-sub" data-reveal style="--reveal-delay: 0.6s;">
+      Een methode van twaalf weken, gebouwd door iemand die stadium IV van deze ziekte heeft geleefd, en eruit terugkwam.
+      Geschreven voor de vrouw die van specialist naar specialist is geschoven, aan wie verteld is dat ze moet blijven wachten, medicijnen moet blijven slikken, zich moet blijven verontschuldigen voor haar eigen pijn.
+    </p>
+
+    <div class="hero-actions" data-reveal style="--reveal-delay: 0.8s;">
+      <a href="/nl/booking#book-form" data-cta="book" class="btn btn--primary btn--center" data-magnetic="0.22">Een kennismaking starten <span class="btn-arrow">→</span></a>
+      <a href="#story" class="btn btn--ghost btn--center" data-magnetic="0.22">Mijn verhaal lezen</a>
+    </div>
+  </div>
+
+  <svg class="hero-bloom" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" aria-hidden="true">
+    <ellipse cx="100" cy="100" rx="18" ry="78"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(30 100 100)"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(60 100 100)"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(90 100 100)"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(120 100 100)"/>
+    <ellipse cx="100" cy="100" rx="18" ry="78" transform="rotate(150 100 100)"/>
+    <circle cx="100" cy="100" r="92"/>
+    <circle cx="100" cy="100" r="3" fill="currentColor" stroke="none"/>
+  </svg>
+
+  <svg class="hero-blob" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" aria-hidden="true">
+    <path d="M 300 60 C 420 70, 520 140, 540 260 C 560 380, 470 480, 350 520 C 230 560, 120 510, 70 400 C 20 290, 80 170, 180 110 C 220 86, 260 64, 300 60 Z"/>
+  </svg>
+
+  <div class="hero-meta">
+    <span><span class="meta-line"></span>Amsterdam</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">rusten <span class="marquee-dot"></span> herstellen <span class="marquee-dot"></span> uitlijnen <span class="marquee-dot"></span> terugkeren <span class="marquee-dot"></span></span>
+    <span class="marquee-item">rusten <span class="marquee-dot"></span> herstellen <span class="marquee-dot"></span> uitlijnen <span class="marquee-dot"></span> terugkeren <span class="marquee-dot"></span></span>
+    <span class="marquee-item">rusten <span class="marquee-dot"></span> herstellen <span class="marquee-dot"></span> uitlijnen <span class="marquee-dot"></span> terugkeren <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- RECOGNITION -->
+<section id="recognition" class="recognition section-pad-l">
+  <div class="wrap">
+    <div class="text-center mb-l" data-reveal>
+      <span class="eyebrow">Voordat dit alles een naam had</span>
+      <h2 class="mt-s" data-split data-reveal="fade">Misschien herken je jezelf hierin.</h2>
+    </div>
+
+    <div class="recognition-prose" style="max-width: 40rem; margin: 0 auto;">
+      <p data-reveal style="--reveal-delay: 0.15s;">
+        Je bent voortdurend pijn aan het managen, ook wanneer je aan de buitenkant in orde lijkt. Je hebt geleerd door te zetten, en je hebt geleerd wat het kost.
+      </p>
+      <p data-reveal style="--reveal-delay: 0.25s;">
+        Je bent moe op een manier die rust niet oplost. Niet de lichamelijke soort. De diepere.
+      </p>
+      <p data-reveal style="--reveal-delay: 0.35s;">
+        Je bent afgewezen, meer dan eens. Ergens onderweg begon je te twijfelen aan je eigen lichaam. Een deel van jou werd stil over de pijn, omdat niemand wist wat ermee aan te vangen.
+      </p>
+      <p data-reveal style="--reveal-delay: 0.45s;">
+        Er is een kleine, voortdurende angst over de toekomst. Je gezondheid. Je vruchtbaarheid. Of je het leven kunt vasthouden dat je hebt opgebouwd. Of je het leven kunt bouwen dat je wilde.
+      </p>
+      <p data-reveal style="--reveal-delay: 0.55s;">
+        En op sommige dagen, wanneer je lichaam niet kan leveren wat de dag van je vraagt, draag je een stille schuld. Alsof het lichaam <em>jou</em> heeft laten vallen, in plaats van andersom.
+      </p>
+      <p class="recognition-close" data-reveal style="--reveal-delay: 0.7s;">
+        Als iets hiervan in jouw week woont, ben je op de juiste plek.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats stats--editorial section-pad-l">
+  <div class="wrap">
+    <header class="stats-header">
+      <span class="eyebrow" data-reveal>Waarom dit telt</span>
+      <h2 class="mt-s" data-split data-reveal="fade">Endometriose komt veel voor. <em>De zorg ervoor niet.</em></h2>
+    </header>
+
+    <div class="stats-prose">
+      <p class="stats-line" data-reveal data-cursor="hover">
+        <span class="stats-line__num"><span data-count="190">190</span><span class="stats-line__unit">mln</span></span>
+        <span class="stats-line__copy">vrouwen dragen dit <span class="stats-line__faint">wereldwijd</span>, ongeveer één op de tien in de vruchtbare leeftijd.</span>
+      </p>
+      <p class="stats-line" data-reveal data-cursor="hover" style="--reveal-delay: 0.18s;">
+        <span class="stats-line__num"><span data-count="7.5" data-count-dur="2200">7,5</span><span class="stats-line__unit">jaar</span></span>
+        <span class="stats-line__copy">de gemiddelde wachttijd <span class="stats-line__faint">voordat haar pijn een naam krijgt</span>. De meeste vrouwen zijn meer dan eens afgewezen.</span>
+      </p>
+      <p class="stats-line" data-reveal data-cursor="hover" style="--reveal-delay: 0.36s;">
+        <span class="stats-line__num"><span data-count="12">12</span><span class="stats-line__unit">wk</span></span>
+        <span class="stats-line__copy">de Reset, anders gebruikt: <em>voeden, reguleren, terugkeren</em>, één trage cyclus tegelijk.</span>
+      </p>
+    </div>
+
+    <svg class="stats-ornament" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" aria-hidden="true">
+      <ellipse cx="200" cy="200" rx="180" ry="100"/>
+      <ellipse cx="200" cy="200" rx="100" ry="180"/>
+      <circle cx="200" cy="200" r="3" fill="currentColor" stroke="none"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="story section-pad-l">
+  <div class="wrap">
+    <div class="story-grid">
+      <figure class="story-visual story-visual--rub img-reveal" data-reveal="fade" data-cursor="image" data-rub>
+        <img class="story-visual__photo" src="/assets/img/debora-portrait.jpg?v=2" alt="Débora Dourado, oprichtster van de Endometriosis Reset Method." width="600" height="800" fetchpriority="high" decoding="async" />
+        <div class="story-visual__scrim" aria-hidden="true"></div>
+        <div class="visual-overlay"></div>
+        <figcaption>Débora · Amsterdam</figcaption>
+        <span class="rub-hint" aria-hidden="true">beweeg om dichterbij te kijken</span>
+      </figure>
+
+      <div class="story-content">
+        <span class="eyebrow" data-reveal>Het eerlijke stuk</span>
+        <h2 data-split data-reveal="fade">Ik heb deze ziekte in haar laatste stadium geleefd. En ik kwam terug.</h2>
+        <p data-reveal style="--reveal-delay: 0.2s;">
+          Ik ben geboren met de genetische aanleg. De symptomen begonnen toen ik zeven was. Ik wist alleen niet wat ze waren.
+        </p>
+        <p data-reveal style="--reveal-delay: 0.25s;">
+          Het grootste deel van mijn leven behandelden artsen de symptomen. Niemand vond de oorzaak. Pas toen ik 31 was en een hernia weigerde te genezen, gaf iemand de pijn haar echte naam. Toen was ik al in het laatste stadium. De ziekte had decennia gehad om te nemen wat ze wilde, en dat had ze.
+        </p>
+        <p data-reveal style="--reveal-delay: 0.3s;">
+          Aan het eind was ik bedlegerig. Op sommige dagen kon ik niet alleen douchen. Sommige specialisten weigerden me te behandelen omdat de ziekte te ver gevorderd was en ik te jong. Ik werd een proefkonijn voor agressieve behandelingen die me mijn botdichtheid, mijn haar en uiteindelijk mijn zenuwstelsel kostten. Aan het eind had ik een PTSS zo sterk dat ik niet aangeraakt kon worden, het idee van geobserveerd worden niet verdroeg, in paniek raakte bij de gedachte aan nog een onderzoekskamer.
+        </p>
+        <p data-reveal style="--reveal-delay: 0.35s;">
+          Het kostte zeven specialisten. De zevende was degene die kon opereren, en degene die eindelijk wist hoe hij mij moest behandelen.
+        </p>
+
+        <blockquote class="pullquote" data-reveal="fade" style="--reveal-delay: 0.4s;">
+          Wat ik toen nodig had, was iemand die het had doorlopen. Dus werd ik die, voor iemand anders.
+        </blockquote>
+
+        <p data-reveal style="--reveal-delay: 0.45s;">
+          Ik bouwde mijn lichaam langs de lange weg weer op. Voeding, hormoontherapie, PTSS-psychotherapie, regulatie van het zenuwstelsel, beweging, slaap, het weinig glamoureuze emotionele werk om een lichaam te vergeven dat me in de steek liet. Het werkte. Langzaam, gestaag, volledig.
+        </p>
+        <p data-reveal style="--reveal-delay: 0.5s;">
+          Vandaag ben ik volledig hersteld. Ik leef het leven dat deze ziekte probeerde bij me weg te houden. En naast mijn eigen herstel schoolde ik me in wat ik me aan het begin van dit alles had gewenst - psychologie, voeding, chronische pijn, trauma, het lesgeven in dat alles - zodat geen vrouw die me vindt haar weg eruit alleen hoeft te vinden zoals ik dat moest.
+        </p>
+        <p data-reveal style="--reveal-delay: 0.55s;">
+          Ik ben niet je arts. Ik ben een vrouw die in dit lichaam geleefd heeft voor jou, en die jaren heeft besteed aan het bestuderen van de wegen terug naar je eigen leven. De methode die ik deel is een structuur, geen voorschrift, en iedere vrouw met wie ik werk bouwt haar eigen pad daarbinnen.
+        </p>
+        <p class="signature" data-reveal style="--reveal-delay: 0.6s;">Débora.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE & TRAINING -->
+<section id="practice" class="practice section-pad">
+  <div class="wrap">
+    <div class="practice-grid">
+      <header class="practice-header">
+        <span class="eyebrow" data-reveal>Praktijk &amp; opleiding</span>
+        <h2 data-split data-reveal="fade">Ik heb dit zelf doorleefd. En ik heb <em>jarenlang gestudeerd</em> om het door te geven.</h2>
+        <p class="practice-lede" data-reveal style="--reveal-delay: 0.2s;">Psychologe van opleiding. Coach in vijf disciplines, gecertificeerd om les te geven en het werk te vertalen naar een structuur waar vrouwen in kunnen leven.</p>
+      </header>
+
+      <div>
+        <ol class="creds" role="list">
+          <li class="cred" data-reveal style="--reveal-delay: 0.05s;">
+            <svg class="cred-mark" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M 0 -16 C -11 -8, -11 8, 0 16"/>
+              <path d="M 0 -16 C  11 -8,  11 8, 0 16"/>
+              <circle cx="0" cy="0" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <div class="cred-body">
+              <span class="cred-name">Psychologe</span>
+              <span class="cred-context">Universitaire graad. Het kader waarin ik denk.</span>
+            </div>
+          </li>
+
+          <li class="cred" data-reveal style="--reveal-delay: 0.12s;">
+            <svg class="cred-mark" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" aria-hidden="true">
+              <circle cx="0" cy="0" r="15"/>
+              <circle cx="0" cy="0" r="2.2" fill="currentColor" stroke="none"/>
+              <line x1="0" y1="-15" x2="0" y2="-19"/>
+            </svg>
+            <div class="cred-body">
+              <span class="cred-name">Coach gezondheid &amp; integratieve voeding</span>
+              <span class="cred-context">Anti-inflammatoir eten, afgestemd op je cyclus, je cultuur, je keuken.</span>
+            </div>
+          </li>
+
+          <li class="cred" data-reveal style="--reveal-delay: 0.19s;">
+            <svg class="cred-mark" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M -18 0 C -12 -12, -6 -12, 0 0 C 6 12, 12 12, 18 0"/>
+            </svg>
+            <div class="cred-body">
+              <span class="cred-name">Hormooncoach</span>
+              <span class="cred-context">De ritmes van het lichaam lezen, en wat ze verstoort.</span>
+            </div>
+          </li>
+
+          <li class="cred" data-reveal style="--reveal-delay: 0.26s;">
+            <svg class="cred-mark" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" aria-hidden="true">
+              <line x1="-17" y1="0" x2="-7" y2="0"/>
+              <line x1="-3"  y1="0" x2="6"  y2="0" opacity="0.55"/>
+              <line x1="10"  y1="0" x2="17" y2="0" opacity="0.25"/>
+            </svg>
+            <div class="cred-body">
+              <span class="cred-name">Coach chronische pijn</span>
+              <span class="cred-context">Pijneducatie, doseren, het zenuwstelsel veilig houden.</span>
+            </div>
+          </li>
+
+          <li class="cred" data-reveal style="--reveal-delay: 0.33s;">
+            <svg class="cred-mark" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M 16 0 A 16 16 0 0 1 -16 0 A 12 12 0 0 0 12 0 A 8 8 0 0 1 -8 0 A 4 4 0 0 0 4 0"/>
+            </svg>
+            <div class="cred-body">
+              <span class="cred-name">Trauma-geïnformeerde coach</span>
+              <span class="cred-context">De geschiedenis van het lichaam vasthouden zonder te hertraumatiseren.</span>
+            </div>
+          </li>
+
+          <li class="cred" data-reveal style="--reveal-delay: 0.40s;">
+            <svg class="cred-mark" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M -16 -3 C -8 -10, 8 -10, 16 -3"/>
+              <path d="M -16  3 C -8  10, 8  10, 16  3"/>
+              <line x1="0" y1="-7" x2="0" y2="7" opacity="0.45"/>
+            </svg>
+            <div class="cred-body">
+              <span class="cred-name">Certificaat onderwijsbevoegdheid</span>
+              <span class="cred-context">Opgeleid om de methode door te geven, niet alleen om haar te kennen.</span>
+            </div>
+          </li>
+        </ol>
+
+        <p class="practice-coda">zes certificeringen · één praktijk</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section id="method" class="method method--diagram section-pad-l">
+  <div class="wrap">
+    <header class="method-header">
+      <div>
+        <span class="eyebrow" data-reveal>De Reset Method</span>
+        <h2 data-split data-reveal="fade">Twaalf weken. <em>Drie stille pijlers.</em> Eén lichaam dat thuiskomt.</h2>
+      </div>
+      <p data-reveal style="--reveal-delay: 0.2s;">
+        Dit is de structuur die iemand mij toen had moeten aanreiken. Een persoonlijk programma van twaalf weken, gevormd naar jouw lichaam, jouw geschiedenis, het leven om je heen. We bewegen langzaam, omdat het lichaam zich traagheid herinnert, en omdat niets echts ooit gehaast was.
+      </p>
+    </header>
+
+    <div class="method-diagram-wrap">
+
+      <article class="method-leg method-leg--nourish" data-reveal>
+        <span class="method-leg__num">i.</span>
+        <h3>Voeden</h3>
+        <p>Een ontstekingsremmend eetritme, gevormd naar jouw cyclus, jouw cultuur, jouw keuken. Sommige voedingsmiddelen stappen eerst opzij — geleidelijk, nooit richting orthorexie. Alleen een rustigere relatie met de voeding die jouw lichaam tot rust brengt.</p>
+      </article>
+
+      <article class="method-leg method-leg--regulate" data-reveal style="--reveal-delay: 0.15s;">
+        <span class="method-leg__num">ii.</span>
+        <h3>Reguleren</h3>
+        <p>Praktijken voor het zenuwstelsel, ademhaling, slaaparchitectuur en zachte beweging. We leren jouw lichaam dat het veilig is, want het immuunwerk kan pas beginnen als het lichaam dat gelooft.</p>
+      </article>
+
+      <article class="method-leg method-leg--return" data-reveal style="--reveal-delay: 0.3s;">
+        <span class="method-leg__num">iii.</span>
+        <h3>Terugkeren</h3>
+        <p>Het opnieuw binnenlaten van energie, werk, intimiteit, ambitie. Herstel is niet alleen de afwezigheid van pijn. Het is de aanwezigheid van een leven waarin je werkelijk wilt zijn.</p>
+      </article>
+
+      <svg class="method-diagram draw-on-scroll" data-reveal="fade" viewBox="-260 -260 520 520" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" aria-hidden="true">
+        <path class="method-arc method-arc--outer" d="M 220 0 A 220 220 0 1 1 -155.56 -155.56" />
+        <path class="method-arc method-arc--middle" d="M 160 0 A 160 160 0 1 1 -113.14 -113.14" />
+        <path class="method-arc method-arc--inner" d="M 100 0 A 100 100 0 1 1 -70.71 -70.71" />
+        <g class="method-seed">
+          <path d="M 0 -32 C -22 -10, -22 10, 0 32" />
+          <path d="M 0 -32 C  22 -10,  22 10, 0 32" />
+          <circle cx="0" cy="0" r="1.6" fill="currentColor" stroke="none"/>
+        </g>
+        <circle class="arc-pearl arc-pearl--inner" cx="100" cy="0" r="3" fill="currentColor" stroke="none"/>
+        <circle class="arc-pearl arc-pearl--middle" cx="160" cy="0" r="3" fill="currentColor" stroke="none"/>
+        <circle class="arc-pearl arc-pearl--outer" cx="220" cy="0" r="3" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="experience section-pad">
+  <div class="wrap">
+    <div class="exp-grid">
+      <div>
+        <span class="eyebrow" data-reveal>Binnen de methode</span>
+        <h2 data-split data-reveal="fade">Waar je doorheen beweegt, week na week.</h2>
+        <p class="mt-m" data-reveal style="--reveal-delay: 0.2s;">
+          Elk programma is voor één vrouw gebouwd, maar de reis kent vertrouwde mijlpalen. Dit zijn de deuren waar we samen doorheen lopen.
+        </p>
+      </div>
+
+      <ol class="exp-list">
+        <li class="exp-item" data-reveal>
+          <span class="exp-num">01</span>
+          <div class="exp-content">
+            <h4>Luisteren naar het patroon</h4>
+            <p>We beginnen met een diepe inventarisatie: symptomen, cyclus, voorgeschiedenis, slaap, stress, het eten waar je lichaam niet van houdt. Nog niets voorschrijvends. Alleen luisteren.</p>
+          </div>
+        </li>
+        <li class="exp-item" data-reveal>
+          <span class="exp-num">02</span>
+          <div class="exp-content">
+            <h4>De ontsteking kalmeren</h4>
+            <p>Een zachte herijking van het eetpatroon, gebouwd op wat je lichaam al aanvaardt, in lagen met ontstekingsremmende ritmes die opvlammingen verminderen zonder de vermoeidheid van beperking.</p>
+          </div>
+        </li>
+        <li class="exp-item" data-reveal>
+          <span class="exp-num">03</span>
+          <div class="exp-content">
+            <h4>Hormonale herbalans</h4>
+            <p>Cyclusgerichte voeding, micronutriënten-aanvulling, ondersteuning van lever en darm: de onspectaculaire infrastructuur die de meeste plannen overslaan.</p>
+          </div>
+        </li>
+        <li class="exp-item" data-reveal>
+          <span class="exp-num">04</span>
+          <div class="exp-content">
+            <h4>Regulatie van het zenuwstelsel</h4>
+            <p>Adem, slaap, somatische praktijken die je lichaam leren dat de chronische dreiging voorbij is. Pijn verzacht hier vaak voordat iets anders beweegt.</p>
+          </div>
+        </li>
+        <li class="exp-item" data-reveal>
+          <span class="exp-num">05</span>
+          <div class="exp-content">
+            <h4>Beweging die herstelt</h4>
+            <p>Geen workouts. Beweging gekozen voor jouw fase, jouw energie, jouw dag. Kracht keert terug als bijwerking van zachtheid, niet als doel.</p>
+          </div>
+        </li>
+        <li class="exp-item" data-reveal>
+          <span class="exp-num">06</span>
+          <div class="exp-content">
+            <h4>De terugkeer naar een leven</h4>
+            <p>Werk, relaties, plannen die je jezelf niet meer toestond te maken. We sluiten het programma af met een persoonlijk protocol, zodat het werk doorgaat zonder mij.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="audience section-pad">
+  <div class="wrap">
+    <div class="text-center mb-l" data-reveal>
+      <span class="eyebrow">Een eerlijke filter</span>
+      <h2 class="mt-s" data-split data-reveal="fade">Voor wie dit werk is gebouwd.</h2>
+    </div>
+
+    <div class="audience-grid">
+      <div class="audience-col" data-reveal>
+        <h3><span class="mark"></span>Dit is voor jou als</h3>
+        <ul>
+          <li>je in welk stadium dan ook bent gediagnosticeerd met endometriose, of het sterk vermoedt.</li>
+          <li>je het beu bent om te horen dat je enige opties zware pijnmedicatie zijn of jarenlang op een wachtlijst staan om hulp te vinden.</li>
+          <li>je bereid bent om over twaalf weken langzaam, structureel werk te doen.</li>
+          <li>je een gespecialiseerd team wilt dat dit pad samen met jou bewandelt.</li>
+          <li>je klaar bent om je lichaam weer als partner te behandelen.</li>
+        </ul>
+      </div>
+      <div class="audience-col" data-reveal style="--reveal-delay: 0.15s;">
+        <h3><span class="mark mark--alt"></span>Dit is niet voor jou als</h3>
+        <ul>
+          <li>je een snelle oplossing of één supplement zoekt.</li>
+          <li>je een medische diagnose of farmacologische zorg wilt. Dat is de rol van je arts.</li>
+          <li>je nog niet klaar bent om eerlijk te kijken naar slaap, stress, eten of rust.</li>
+          <li>je een programma wilt dat je een week kunt doen en daarna weglegt.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about section-pad-l">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-portrait img-reveal" data-reveal data-cursor="image" data-parallax="0.05">
+        <img src="/assets/img/debora-portrait.jpg?v=2" alt="Débora Dourado, oprichtster van de Endometriosis Reset Method." width="600" height="800" loading="lazy" decoding="async" />
+        <div class="portrait-grain"></div>
+        <div class="about-name">
+          Débora Dourado
+          <small>Oprichtster · Endometriosis Reset Method</small>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <span class="eyebrow" data-reveal>Over Débora</span>
+        <h2 data-split data-reveal="fade">Een begeleidster die dit in haar eigen lichaam bestudeerde.</h2>
+        <p data-reveal style="--reveal-delay: 0.2s;">
+          Ik ben Débora, woon in Amsterdam. Ik vervang je arts niet; ik ben de persoon die je in de wachtkamer naast je had willen hebben. Ik bouwde de Reset Method uit elk protocol dat eindelijk in mijn eigen lichaam werkte, en ik leidde mezelf op in elk van de onderdelen tot ik het kon onderwijzen.
+        </p>
+        <p data-reveal style="--reveal-delay: 0.3s;">
+          Ik ben eerlijk over wat ik wel en niet ben. Ik vertel vrouwen de dingen die ik wilde dat iemand mij eerder verteld had. Ik neem heel weinig cliënten tegelijk aan. Herstel is intiem werk, en ik weiger het op grote schaal te doen.
+        </p>
+
+        <div class="about-creds" data-reveal style="--reveal-delay: 0.4s;">
+          <span class="cred-pill" data-cursor="hover">Endometriose-herstel</span>
+          <span class="cred-pill" data-cursor="hover">Werk met het zenuwstelsel</span>
+          <span class="cred-pill" data-cursor="hover">Geleefde ervaring · stadium IV</span>
+          <span class="cred-pill" data-cursor="hover">Psychologe</span>
+          <span class="cred-pill" data-cursor="hover">Coach gezondheid &amp; integratieve voeding</span>
+          <span class="cred-pill" data-cursor="hover">Hormooncoach</span>
+          <span class="cred-pill" data-cursor="hover">Coach chronische pijn</span>
+          <span class="cred-pill" data-cursor="hover">Trauma-geïnformeerde coach</span>
+          <span class="cred-pill" data-cursor="hover">Certificaat onderwijsbevoegdheid</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NETWORK -->
+<section class="network section-pad-l">
+  <div class="wrap">
+    <header class="network-header text-center">
+      <span class="eyebrow" data-reveal>Wat nergens anders bestaat</span>
+      <h2 class="mt-s" data-split data-reveal="fade">Het team dat ik bouwde, omdat niemand het had gebouwd.</h2>
+      <p class="mt-m" data-reveal style="--reveal-delay: 0.2s;">
+        Toen ik dit soort zorg nodig had, kon ik het niet vinden. Dus bouwde ik het, langzaam, met de hand, persoon voor persoon. Een diëtiste die het lichaam voor, tijdens en na een operatie begrijpt. Een psychotherapeut, opgeleid voor de PTSS die deze ziekte achterlaat. Een bekkenfysiotherapeute voor wat voeding en regulatie niet kunnen loslaten. Het team dat ik persoonlijk ken, alleen ingeschakeld wanneer het werk erom vraagt. Jij hoeft de telefoongesprekken niet zelf te voeren. Jij hoeft niet achter doorverwijzingen aan te jagen. Het zware pad is niet langer iets dat je alleen hoeft te lopen.
+      </p>
+    </header>
+
+    <ul class="network-roll">
+      <li class="network-row" data-reveal>
+        <span class="network-num">i.</span>
+        <div class="network-text">
+          <h4 class="network-name">Diëtiste voor begeleiding voor, tijdens en na een operatie</h4>
+          <p class="network-desc">Persoonlijke voeding door het hele chirurgische traject: het lichaam voorbereiden, dragen tijdens de ingreep, en aan de andere kant weer opbouwen. Reparatiebrandstof, niet alleen eten.</p>
+        </div>
+      </li>
+      <li class="network-row" data-reveal>
+        <span class="network-num">ii.</span>
+        <div class="network-text">
+          <h4 class="network-name">PTSS-psychotherapie</h4>
+          <p class="network-desc">Psychotherapie voor de Posttraumatische Stressstoornis (PTSS) die deze ziekte achterlaat. Voor de jaren van niet gehoord worden, de angst voor de volgende opvlamming, en voor de relatie die een vrouw met haar eigen pijn heeft opgebouwd.</p>
+        </div>
+      </li>
+      <li class="network-row" data-reveal>
+        <span class="network-num">iii.</span>
+        <div class="network-text">
+          <h4 class="network-name">Bekkenfysiotherapeute</h4>
+          <p class="network-desc">Hands-on inwendig en uitwendig bekkenwerk voor de diepe spier- en fasciaspanning die endometriose in het lichaam kan vasthouden. Ingeschakeld wanneer het bekken meer nodig heeft dan voeding, regulatie of therapie alleen kunnen loslaten.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <svg class="network-ornament" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.4" stroke-linecap="round" aria-hidden="true">
+    <circle cx="100" cy="100" r="92"/>
+    <circle cx="100" cy="100" r="62"/>
+    <circle cx="100" cy="100" r="32"/>
+  </svg>
+</section>
+
+<!-- PACKAGES -->
+<section id="sessions" class="packages section-pad-l">
+  <div class="wrap">
+    <header class="packages-header">
+      <span class="eyebrow" data-reveal>Begin het werk</span>
+      <span class="packages-secure" data-reveal>
+        <svg class="packages-secure__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="10" rx="1.5"/>
+          <path d="M8 11 V 7 a 4 4 0 0 1 8 0 v 4"/>
+        </svg>
+        Veilige betaling
+      </span>
+      <h2 data-split data-reveal="fade">Drie deuren. <em>Eén lichaam dat thuiskomt.</em></h2>
+      <p class="lede" data-reveal style="--reveal-delay: 0.2s;">
+        Kies de deur waar jouw lichaam klaar voor is. Elke sessie wordt persoonlijk door Débora gegeven, met 10% van de totale boekingswaarde om de tijd vast te houden, en direct via haar agenda geboekt.
+      </p>
+    </header>
+
+    <div class="packages-grid">
+
+      <article class="pkg-card" data-reveal>
+        <span class="pkg-num">i.</span>
+        <h3 class="pkg-title">Vrouwengezondheids­<em>psychologie</em></h3>
+        <p class="pkg-tag">Trauma · emotieregulatie · mentale gezondheid</p>
+        <div class="pkg-meta">
+          <span class="pkg-meta__item">
+            <svg class="pkg-icon" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="0" cy="0" r="9.5"/><path d="M0 -5 V 0 L 4 3"/></svg>
+            <span>60 minuten</span>
+          </span>
+          <span class="pkg-meta__item">
+            <svg class="pkg-icon" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="-9" y="-6" width="14" height="12" rx="1.5"/><path d="M5 -2 L 10 -5 V 5 L 5 2 Z"/></svg>
+            <span>Videosessie</span>
+          </span>
+        </div>
+        <p class="pkg-desc">Voor de vrouw wier lichaam draagt wat haar geest niet kon zeggen. Een traumagevoelige psychologische sessie, gegeven door Débora als psychologe.</p>
+        <ul class="pkg-incl">
+          <li>Eén-op-één traumagevoelig psychologie-uur</li>
+          <li>Ruimte voor rouw, woede, het gewicht van chronische ziekte</li>
+          <li>Reguleringstools om mee te nemen in je week</li>
+        </ul>
+        <div class="pkg-actions">
+          <a href="https://cal.com/debora-dourado/womens-health-nederlands" data-pkg-book="psychology" data-cta="book-psychology" class="btn btn--primary pkg-cta" data-magnetic="0.22" target="_blank" rel="noopener">Deze sessie boeken <span class="btn-arrow">→</span></a>
+          <span class="discover-or" aria-hidden="true">of</span>
+          <a href="https://wa.me/31649305670" data-cta="whatsapp-psychology" class="btn btn--whatsapp pkg-cta" data-magnetic="0.22" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Stuur me een bericht op WhatsApp <span class="btn-arrow">→</span></a>
+        </div>
+      </article>
+
+      <article class="pkg-card" data-reveal style="--reveal-delay: 0.12s;">
+        <span class="pkg-num">ii.</span>
+        <h3 class="pkg-title">Individuele <em>Integratieve</em> Sessie</h3>
+        <p class="pkg-tag">Chronische pijn · zenuwstelsel · hormonale gezondheid · leefstijl</p>
+        <div class="pkg-meta">
+          <span class="pkg-meta__item">
+            <svg class="pkg-icon" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="0" cy="0" r="9.5"/><path d="M0 -5 V 0 L 4 3"/></svg>
+            <span>90 minuten</span>
+          </span>
+          <span class="pkg-meta__item">
+            <svg class="pkg-icon" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="-9" y="-6" width="14" height="12" rx="1.5"/><path d="M5 -2 L 10 -5 V 5 L 5 2 Z"/></svg>
+            <span>Videosessie</span>
+          </span>
+        </div>
+        <p class="pkg-desc">Negentig minuten integratief werk: pijneducatie, zenuwstelselregulatie, hormonale patronen en de onspectaculaire leefstijlarchitectuur die het lichaam stil weer opbouwt.</p>
+        <ul class="pkg-incl">
+          <li>Persoonlijke evaluatie van pijn, cyclus, slaap, energie</li>
+          <li>Ontstekingsremmende voeding op maat van jouw keuken</li>
+          <li>Een klein protocol dat je dezelfde week kunt beginnen</li>
+        </ul>
+        <div class="pkg-actions">
+          <a href="https://cal.com/debora-dourado/integrative-session-nederlands" data-pkg-book="integrative" data-cta="book-integrative" class="btn btn--primary pkg-cta" data-magnetic="0.22" target="_blank" rel="noopener">Deze sessie boeken <span class="btn-arrow">→</span></a>
+          <span class="discover-or" aria-hidden="true">of</span>
+          <a href="https://wa.me/31649305670" data-cta="whatsapp-integrative" class="btn btn--whatsapp pkg-cta" data-magnetic="0.22" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Stuur me een bericht op WhatsApp <span class="btn-arrow">→</span></a>
+        </div>
+      </article>
+
+      <article class="pkg-card pkg-card--featured" data-reveal style="--reveal-delay: 0.24s;">
+        <span class="pkg-num">iii.</span>
+        <h3 class="pkg-title">De 12-weken <em>Reset Method</em></h3>
+        <p class="pkg-tag">Drie pijlers · Voeden, Reguleren, Terugkeren</p>
+        <div class="pkg-meta">
+          <span class="pkg-meta__item">
+            <svg class="pkg-icon" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="0" cy="0" r="9.5"/><path d="M0 -5 V 0 L 4 3"/></svg>
+            <span>Openingssessie · 60 min</span>
+          </span>
+          <span class="pkg-meta__item">
+            <svg class="pkg-icon" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="-9" y="-8" width="18" height="16" rx="1.5"/><line x1="-9" y1="-3" x2="9" y2="-3"/><line x1="-4" y1="-10" x2="-4" y2="-6"/><line x1="4" y1="-10" x2="4" y2="-6"/></svg>
+            <span>12 weken begeleid herstel</span>
+          </span>
+        </div>
+        <p class="pkg-desc">Het volledige gepersonaliseerde herstel van twaalf weken. Het werk begint met een rustige openingssessie waarin Débora het specifieke patroon van jouw lichaam in kaart brengt, en ontvouwt zich daarna week voor week.</p>
+        <ul class="pkg-incl">
+          <li>Openingssessie van 60 minuten · de kaart</li>
+          <li>Twaalf weken één-op-één werk, wekelijkse check-ins</li>
+          <li>WhatsApp-ondersteuning tussen sessies</li>
+          <li>Gepersonaliseerd voedings-, regulatie- en beweegplan</li>
+          <li>Toegang tot Débora's vertrouwde specialistenkring wanneer nodig</li>
+        </ul>
+        <div class="pkg-actions">
+          <span class="pkg-save">20% korting</span>
+          <a href="https://cal.com/debora-dourado/method-kickoff-nederlands" data-pkg-book="reset" data-cta="book-reset" class="btn btn--primary pkg-cta" data-magnetic="0.22" target="_blank" rel="noopener">Begin de Reset <span class="btn-arrow">→</span></a>
+          <span class="discover-or" aria-hidden="true">of</span>
+          <a href="https://wa.me/31649305670" data-cta="whatsapp-reset" class="btn btn--whatsapp pkg-cta" data-magnetic="0.22" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Stuur me een bericht op WhatsApp <span class="btn-arrow">→</span></a>
+        </div>
+      </article>
+
+    </div>
+
+    <aside class="packages-discover" data-reveal>
+      <span class="packages-discover__eyebrow">Niet zeker welk pad het jouwe is?</span>
+      <h3>Begin met een <em>gratis kennismakingsgesprek</em>.</h3>
+      <span class="packages-discover__free">Gratis · 15 minuten · geen druk</span>
+      <p>Een rustig gesprek met Débora over waar je lichaam is, waar je wilt dat het komt, en welke deur de juiste voor jou is. Als de Reset niet jouw vorm is, zegt ze het.</p>
+      <div class="discover-actions">
+        <a href="/nl/booking#book-form" data-cta="book-discovery" class="btn btn--center" data-magnetic="0.22">Boek je gratis kennismakingsgesprek <span class="btn-arrow">→</span></a>
+        <span class="discover-or" aria-hidden="true">of</span>
+        <a href="https://wa.me/31649305670" data-cta="whatsapp" class="btn btn--whatsapp btn--icon-left" data-magnetic="0.22" target="_blank" rel="noopener">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Stuur me een bericht op WhatsApp
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-final section-pad-l">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Begin zacht</span>
+    <h2 data-split data-reveal="fade">Er is een weg terug. <em>Laten we over die van jou praten.</em></h2>
+    <p data-reveal style="--reveal-delay: 0.2s; max-width: 36rem; color: rgba(244,236,221,0.78);">
+      Een kennismakingsgesprek is vijftien stille minuten. Geen druk, geen script. Alleen een gesprek over waar je lichaam is, waar je wilt dat het komt, en of de Reset de juiste vorm voor jou is.
+    </p>
+    <div class="mt-l" data-reveal style="--reveal-delay: 0.4s;">
+      <a href="/nl/booking#book-form" data-cta="book" class="btn btn--center" data-magnetic="0.22">Jouw kennismaking boeken <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-wordmark" data-reveal="fade">
+      Endometriosis <span class="serif-italic-clay">Reset</span> Method.
+    </div>
+
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/nl/" class="nav-brand" aria-label="Hoofdpagina">
+          <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M32 12 C 18 22, 18 42, 32 52" />
+            <path d="M32 12 C 46 22, 46 42, 32 52" />
+            <circle cx="32" cy="32" r="1.8" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="nav-brand-text">
+            Endometriosis Reset
+            <small>Method</small>
+          </span>
+        </a>
+        <p>Een herstelmethode van twaalf weken voor vrouwen die met endometriose leven. Opgebouwd in Amsterdam, één vrouw tegelijk doorgegeven.</p>
+      </div>
+
+      <div class="foot-col">
+        <h5>Site</h5>
+        <ul>
+          <li><a href="/nl/" class="link-underline">Home</a></li>
+          <li><a href="#story" class="link-underline">Verhaal</a></li>
+          <li><a href="#practice" class="link-underline">Praktijk</a></li>
+          <li><a href="#method" class="link-underline">Methode</a></li>
+          <li><a href="#about" class="link-underline">Over</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h5>Beginnen</h5>
+        <ul>
+          <li><a href="#sessions" class="link-underline">Sessies &amp; prijzen</a></li>
+          <li><a href="/nl/booking#book-form" data-cta="book" class="link-underline">Gratis kennismaking</a></li>
+          <li><a href="/nl/terms" class="link-underline">Algemene voorwaarden</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h5>Bereik me</h5>
+        <ul>
+          <li><a href="mailto:info@endometriosisresetmethod.com" class="link-underline">info@endometriosisresetmethod.com</a></li>
+          <li><a href="https://wa.me/31649305670" class="link-underline" target="_blank" rel="noopener">WhatsApp · +31 6 49 30 56 70</a></li>
+          <li><a href="https://endometriosisresetmethod.com" class="link-underline">endometriosisresetmethod.com</a></li>
+          <li><span style="color: var(--taupe);">Amsterdam · Nederland</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Endometriosis Reset Method · Débora Dourado</span>
+      <span>Deze site is informatief en geen medisch advies.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
